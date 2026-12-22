@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Planer siewów</title>
+<meta name="claude:search" content="Planer warzywnika po polsku i angielsku, z przełącznikiem języka. Wybierz warzywo, na przykład marchew, sprawdź, kiedy je siać i kiedy będzie gotowe oraz jak rozłożyć siewy, żeby zbiory następowały po sobie. Prowadź dziennik siewów, wysadzania i zbiorów. Pokazuje rysunek grządki z suwakiem daty na pomarańczowym tle. Inaczej: kalendarz siewu, kalkulator siewów sukcesywnych, dziennik działki. Vegetable sowing planner in Polish and English.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17100c);--ink:light-dark(#2a170c,#f7ebe0);--soft:light-dark(#6b5140,#c9b2a1);--line:light-dark(#e6dbd2,#46342a);--panel:light-dark(#f8f1ea,#241914);--sky:light-dark(#ff8b2e,#7d3508);--soil:light-dark(#4a2a18,#2c180d);--grow:light-dark(#86bd68,#4d7d38);--leaf:light-dark(#2f7a2c,#8fce74);--btn:light-dark(#22601f,#8fce74);--btnink:light-dark(#fff,#14210e);--bad:light-dark(#a32414,#ff9c87)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Gabarito,Figtree,sans-serif;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,5vw,46px);text-wrap:balance}h2{font-size:30px}h3{font-size:20px}
+p{margin:0;max-width:68ch}
+.in{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
+button,select,input{font:inherit;color:inherit;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);padding:8px 12px;max-width:100%}
+button{cursor:pointer;font-weight:600}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
+.go{background:var(--btn);color:var(--btnink);border-color:transparent}
+label{display:grid;gap:4px;font-size:14px;font-weight:600}label input,label select{width:100%;font-size:16px;font-weight:400}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.top{padding-block:12px;justify-content:space-between}
+nav{display:flex;gap:4px}nav a{color:inherit;text-decoration:none;font-weight:600;padding:10px 12px;border-radius:10px}
+nav a[aria-current]{background:var(--ink);color:var(--bg)}
+#frost{font-size:14px}
+section{padding-bottom:56px}section[hidden]{display:none}
+.hero{background:var(--sky);padding-top:26px}
+.hero h1+p{margin-top:8px;font-size:17px}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:18px;align-items:end}
+.form input,.form select{border-color:transparent}
+.bed{margin-top:14px;overflow-x:auto;background:linear-gradient(transparent 0 104px,var(--soil) 104px)}
+.cols{display:flex;width:max-content;min-width:min(100%,1240px);margin:auto;justify-content:space-around;padding:4px 12px 14px;color:#fff3e6}
+.cols div{flex:1 0 104px;text-align:center;font-size:14px;line-height:1.3}.cols svg{display:block;margin:auto;overflow:visible}.cols b{display:block}
+.scrub{background:var(--soil);color:#fff3e6;padding-bottom:16px}
+.scrub label{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:14px;font-size:16px}
+input[type=range]{padding:0;background:none;border:0;accent-color:#ff8b2e}
+.body{padding-top:28px;display:grid;gap:24px}
+.warn{color:var(--bad);font-weight:600}.soft{color:var(--soft)}
+.tl{display:grid;gap:4px}
+.r{display:grid;grid-template-columns:200px minmax(0,1fr);gap:12px;align-items:center;text-align:left;width:100%;background:none;border:0;padding:3px 0;font-weight:400;border-radius:6px}
+.r b{display:block;line-height:1.25}.r small{font-size:14px;color:var(--soft)}
+.t{position:relative;height:34px;background:var(--panel);border-radius:6px;overflow:hidden}
+.t i,.t u,.t s{position:absolute;top:0;bottom:0}.t i{background:var(--grow)}.t u{background:var(--c)}.t s{border-left:1px solid var(--line)}.t s.now{border-left:2px solid var(--ink)}
+.t i.ind{background:repeating-linear-gradient(135deg,var(--grow) 0 5px,transparent 5px 9px)}
+.m{height:22px;background:none;font-size:13px;color:var(--soft)}.m span{position:absolute;padding-left:3px;white-space:nowrap}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;background:var(--panel);padding:20px;border-radius:14px}
+.facts h3{margin-bottom:6px}
+.task,.crop{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.task b,.crop b{font-size:18px}
+.months{overflow-x:auto;display:flex;gap:6px;padding:3px}.months button{flex:none}.months [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.empty{background:var(--panel);padding:28px;border-radius:14px;display:grid;gap:14px;justify-items:start}
+dialog{border:0;border-radius:16px;background:var(--bg);color:var(--ink);padding:22px;width:min(540px,calc(100vw - 24px))}dialog::backdrop{background:#0009}
+dialog form{display:grid;gap:14px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}
+#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:12px;display:flex;gap:12px;align-items:center;width:max-content;max-width:calc(100vw - 24px);z-index:5}#toast[hidden]{display:none}#toast button{flex:none;color:var(--ink)}
+@media(max-width:600px){.r{grid-template-columns:minmax(0,1fr);gap:2px;padding-block:5px}.r.h>span{display:none}.r b{display:inline;margin-right:8px}.t{height:26px}.form{grid-template-columns:1fr 1fr}.form .wide{grid-column:1/-1}}
+</style></head><body>
+<header><div class="in bar top">
+<nav aria-label="Widoki"><a href="#stagger">Plan</a><a href="#garden">Mój ogród</a><a href="#calendar">Co siać</a></nav>
+<div class="bar"><button id="frost"></button><select id="lang" aria-label="Język / Language"><option value="pl" lang="pl">Polski</option><option value="en" lang="en">English</option></select></div></div></header>
+<main>
+<section id="v-stagger">
+ <div class="hero"><div class="in"><h1 id="head"></h1><p id="sub"></p>
+ <div class="form">
+  <label class="wide">Warzywo<select id="crop"></select></label>
+  <label>Pierwszy termin<input type="date" id="first"></label>
+  <label>Liczba terminów<input type="number" id="n" min="1" max="20" inputmode="numeric"></label>
+  <label>Odstęp w dniach<input type="number" id="gap" min="1" max="90" inputmode="numeric"></label>
+  <label>Równe odstępy między<select id="mode"><option value="even">Zbiorami</option><option value="fixed">Siewami</option></select></label>
+  <label>Długość rzędu, m<input type="number" id="row" min="0.1" max="500" step="0.1" inputmode="decimal"></label>
+ </div></div>
+ <div class="bed" id="bedbox" tabindex="0" aria-label="Grządka w wybranym dniu"><div class="cols" id="bed"></div></div></div>
+ <div class="scrub"><div class="in"><label><span id="when"></span><input type="range" id="scrub" aria-label="Data pokazana na grządce"></label></div></div>
+ <div class="in body">
+  <p id="warn" class="warn" role="status"></p>
+  <div class="tl" id="prev"></div>
+  <div class="bar"><button class="go" id="add"></button><button id="fill">Wypełnij sezon</button><span class="soft" id="store"></span></div>
+  <div class="facts" id="facts"></div>
+  <p class="soft">Daty zbiorów są szacunkowe. Opierają się na typowej długości uprawy, skorygowanej o przeciętne ciepło wynikające z dat przymrozków. Pogoda i odmiana mogą je przesunąć o dwa lub trzy tygodnie, więc sprawdź też opakowanie nasion.</p>
+ </div>
+</section>
+<section id="v-garden" hidden><div class="in body">
+ <div class="bar" style="justify-content:space-between"><h1>Mój ogród</h1><button id="ics">Zapisz przypomnienia do kalendarza</button></div>
+ <p class="soft" id="gstate"></p>
+ <div id="tasks"></div><div id="line" class="tl"></div>
+</div></section>
+<section id="v-calendar" hidden><div class="in body">
+ <h1 id="mhead"></h1><div class="months" id="months"></div>
+ <label style="max-width:360px">Znajdź warzywo<input type="search" id="q" placeholder="Marchew, fasolka, sałata"></label>
+ <div id="list"></div>
+</div></section>
+</main>
+<dialog id="edit"><form><h2 id="et"></h2>
+ <div class="two"><label>Odmiana<input id="e-variety" maxlength="60"></label><label>Grządka lub miejsce<input id="e-bed" maxlength="60"></label></div>
+ <div class="two"><label>Data siewu lub sadzenia<input type="date" id="e-sow" required></label><label>Długość rzędu, m<input type="number" id="e-row" min="0.1" max="500" step="0.1" required></label></div>
+ <div class="two"><label>Etap<select id="e-status"><option value="planned">Zaplanowane</option><option value="sown">Wysiane lub posadzone</option><option value="out">Rozsada wysadzona</option><option value="done">Zakończone</option></select></label><label>Własna data zbioru<input type="date" id="e-ready"></label></div>
+ <label>Notatki<input id="e-note" maxlength="300"></label>
+ <div class="bar"><button class="go" type="submit">Zapisz</button><button type="button" id="e-x">Anuluj</button><button type="button" id="e-del" class="warn">Usuń</button></div>
+</form></dialog>
+<dialog id="fd"><form><h2>Daty przymrozków</h2><p>Od tych dwóch dat zależą wszystkie podpowiedzi. Zacznij od najbliższego regionu, a potem popraw daty. Sąsiedzi i działkowcy z okolicy wiedzą najlepiej.</p>
+ <label>Region, daty przybliżone<select id="f-reg"></select></label>
+ <label>Przeciętny ostatni przymrozek wiosną<span class="two"><select id="f-lm" aria-label="Miesiąc ostatniego przymrozku"></select><input id="f-ld" aria-label="Dzień ostatniego przymrozku" type="number" min="1" max="31" required></span></label>
+ <label>Przeciętny pierwszy przymrozek jesienią<span class="two"><select id="f-fm" aria-label="Miesiąc pierwszego przymrozku"></select><input id="f-fd" aria-label="Dzień pierwszego przymrozku" type="number" min="1" max="31" required></span></label>
+ <p id="f-err" class="warn"></p>
+ <div class="bar"><button class="go">Zapisz daty</button><button type="button" id="f-x">Anuluj</button></div></form></dialog>
+<div id="toast" role="status" hidden></div>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+// Every visible text exists twice: t('polski','english') in code, and the STATIC table for text written in the HTML.
+let lang='pl';const t=(p,e)=>lang==='pl'?p:e;
+const EM=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const MON={pl:[['sty','lut','mar','kwi','maj','cze','lip','sie','wrz','paź','lis','gru'],['stycznia','lutego','marca','kwietnia','maja','czerwca','lipca','sierpnia','września','października','listopada','grudnia'],['Styczeń','Luty','Marzec','Kwiecień','Maj','Czerwiec','Lipiec','Sierpień','Wrzesień','Październik','Listopad','Grudzień']],en:[EM.map(m=>m.slice(0,3)),EM,EM]};
+let [MN,ML,MO]=MON.pl;
+// Polish plurals: 1 siew, 2 siewy, 5 siewów, 22 siewy.
+const pl=(n,a,b,c)=>n+' '+(n===1?a:n%10>1&&n%10<5&&(n%100<12||n%100>14)?b:c),nf=n=>n.toLocaleString(lang),en=(n,w)=>n+' '+w+(n===1?'':'s'),plain=s=>s.toLowerCase().replace(/ł/g,'l').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const sad=c=>c.flag.includes('plant'),runs=(n,c)=>lang==='en'?en(n,sad(c)?'planting':'sowing'):sad(c)?pl(n,'sadzenie','sadzenia','sadzeń'):pl(n,'siew','siewy','siewów');
+// Dates are whole-day numbers, so clock changes can't shift them.
+const D=(y,m,d)=>Date.UTC(y,m,d)/864e5,dt=n=>new Date(n*864e5),iso=n=>dt(n).toISOString().slice(0,10),un=s=>{const a=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||'');return a?D(+a[1],a[2]-1,+a[3]):null};
+const today=()=>{const d=new Date;return D(d.getFullYear(),d.getMonth(),d.getDate())};
+const yr=n=>dt(n).getUTCFullYear(),mo=n=>dt(n).getUTCMonth(),ms=m=>m===4?t('maja','May'):MN[m],sh=n=>dt(n).getUTCDate()+' '+ms(mo(n)),lg=n=>dt(n).getUTCDate()+' '+ML[mo(n)]+(yr(n)!==yr(today())?' '+yr(n):'');
+// how: d direct, i indoors then planted out. ind: weeks indoors. from: weeks from last frost to first sowing.
+// units: days to maturity in warm growing weather. pick: days it stays good to pick. tol: weeks past first frost it can still be picked.
+const K='id,name,kind,how,ind,from,units,pick,tol,gap,cm,depth,color,flag,tip,sign'.split(',');
+const crops=[
+['carrot','Marchew','root','d',0,-6,75,30,6,21,5,1,'#ff7a1a','','Siej rzadko, od razu na miejsce stałe, w glebę bez kamieni, a potem przerwij co 5 cm. Okryj gęstą siatką przeciw połyśnicy marchwiance. Marchew źle znosi przesadzanie.','Główka korzenia przy ziemi ma około 2 cm średnicy. Wyrwij jedną na próbę.'],
+['beetroot','Buraki ćwikłowe','round','d',0,-3,65,30,3,21,10,2,'#a8285f','','Z jednego kłębka wyrasta kilka siewek, więc zostaw najsilniejszą. Bardzo wczesne siewy mogą wybić w kwiat; wybierz odmianę odporną.','Wielkość od piłki golfowej do tenisowej.'],
+['radish','Rzodkiewka','round','d',0,-6,28,10,2,12,3,1,'#e0315a','heat','Siej często i po trochu, bo szybko parcieje. W środku lata daj jej cień i dużo wody.','Około 2 cm średnicy, zwykle 4 do 5 tygodni od siewu.'],
+['lettuce','Sałata','leaf','d',0,-4,55,14,1,14,25,0.5,'#8ccf4d','heat','W glebie cieplejszej niż około 25°C nasiona słabo wschodzą, więc latem siej w chłodny wieczór.','Główki są zwarte. Zewnętrzne liście możesz zrywać wcześniej.'],
+['spinach','Szpinak','leaf','d',0,-6,42,18,4,14,10,2,'#3f9142','heat','Podczas długich, gorących dni wybija w kwiat. Najlepiej udają się siewy wiosenne i z końca lata.','Liście mają długość dłoni. Zrywaj zewnętrzne.'],
+['rocket','Rukola','leaf','d',0,-5,32,16,4,14,10,1,'#6fae3c','heat','Okryj przeciw pchełkom, które dziurawią liście.','Liście mają 8 do 10 cm długości.'],
+['chard','Boćwina','leaf','d',0,-2,58,75,4,60,25,2,'#e04b52','','Jeden siew wiosną i jeden późnym latem zwykle wystarczą na większość roku.','Zrywaj zewnętrzne ogonki, gdy mają 20 cm.'],
+['coriander','Kolendra','leaf','d',0,-2,42,14,2,18,8,1,'#59a14a','heat','Siej na miejsce stałe, bo po naruszeniu korzeni wybija w kwiat.','Pędy mają 12 do 15 cm wysokości.'],
+['peas','Groszek','tall','d',0,-7,65,20,0,18,6,4,'#6cc24a','','Podpory ustaw już przy siewie. Późne siewy w suchej glebie chorują na mączniaka.','Strąki są pełne, ale jeszcze błyszczące. Zbieraj co dwa dni.'],
+['broad','Bób','tall','d',0,-9,78,24,0,24,20,5,'#7fbf5a','','Gdy zawiążą się pierwsze strąki, uszczknij wierzchołki, żeby zniechęcić mszyce.','W strąkach czuć ziarna, a znaczek na ziarnie jest jeszcze zielony.'],
+['french','Fasolka szparagowa, karłowa','tall','d',0,1,55,24,0,21,15,4,'#4fa63f','warm','Potrzebuje gleby cieplejszej niż około 12°C. Siewki są przysmakiem ślimaków.','Strąki łamią się z trzaskiem, a ziarna jeszcze się nie odznaczają.'],
+['runner','Fasola wielokwiatowa','tall','d',0,1,70,55,0,35,20,5,'#d8402f','warm','Obficie podlewaj w czasie kwitnienia. Dwa siewy w odstępie miesiąca w zupełności wystarczą.','Strąki mają około 20 cm i są wciąż gładkie.'],
+['courgette','Cukinia','tall','i',4,-3,45,75,0,45,90,2,'#e3b51c','warm','Drugi siew około sześciu tygodni później zastąpi pierwsze rośliny, gdy osłabną.','10 do 15 cm długości. Zaglądaj co drugi dzień.'],
+['cucumber','Ogórki gruntowe','tall','i',4,-3,50,50,0,35,60,2,'#5da447','warm','Przed wysadzeniem hartuj rozsadę przez dziesięć dni.','Równomiernie zielone. Na korniszony zbieraj małe, na sałatkę większe.'],
+['tomato','Pomidory','tall','i',8,-7,65,60,0,0,50,1,'#e23a24','warm once','Jeden siew owocuje przez wiele tygodni. Żeby wydłużyć zbiory, połącz odmiany wczesne i późne.','Pełny kolor i lekka miękkość pod palcem.'],
+['pepper','Papryka','tall','i',10,-9,70,50,0,0,45,1,'#e8501f','warm once','W chłodniejszych rejonach najlepiej rośnie pod osłonami. Jeden siew wystarczy.','Błyszczące i w pełni wyrośnięte; zielone też są dobre.'],
+['sweetcorn','Kukurydza cukrowa','tall','i',4,-2,75,12,0,16,35,3,'#f0bd27','warm','Sadź w kwadracie, nigdy w jednym rzędzie, żeby wiatr mógł ją zapylić.','Znamiona są brązowe, a z nakłutego ziarna płynie mleczny sok.'],
+['squash','Dynia','round','i',4,-3,95,30,0,0,120,2,'#e88a1a','warm once','Jeden siew: potrzebuje całego lata, a potem przechowuje się miesiącami.','Skórki nie da się zarysować paznokciem, a szypułka jest zdrewniała.'],
+['potato','Ziemniaki wczesne','tuber','d',0,-4,75,25,0,18,30,12,'#d9b06a','plant','Sadź podkiełkowane bulwy. Gdy zapowiadają przymrozek, obsyp pędy ziemią lub okryj włókniną.','Rośliny kwitną; wymacaj w ziemi bulwy wielkości jajka.'],
+['onion','Cebula z dymki','round','d',0,-6,105,30,0,0,10,2,'#c98a3a','once plant','Sadź raz. Cebule rosną zależnie od długości dnia, więc późno posadzone zostają małe. Plon dobrze się przechowuje.','Szczypior załamuje się i żółknie.'],
+['spring','Cebula na szczypior','leaf','d',0,-6,70,24,4,21,2,1,'#79b56b','','Odporne odmiany wysiane późnym latem mogą przezimować.','Grubość ołówka.'],
+['leek','Pory','leaf','i',10,-7,110,110,14,0,15,1,'#8fbf8a','once','Wstaw rozsadę w dołki głębokie na 15 cm i podlej. Jeden siew wystarcza na całą zimę.','Co najmniej 2 cm grubości. Wykopuj w miarę potrzeb.'],
+['parsnip','Pasternak','root','d',0,-6,140,110,16,0,15,2,'#f0dfb0','once','Co roku kupuj świeże nasiona; wschody mogą trwać cztery tygodnie.','Liście zamierają. Po przymrozkach korzenie są słodsze.'],
+['turnip','Rzepa','round','d',0,-4,52,18,3,18,12,1,'#b98bc9','','Rośnie szybko, a najlepsza jest mała. Siatka chroni przed śmietką kapuścianą.','Wielkość od piłki golfowej do tenisowej.'],
+['pak','Pak choi','leaf','d',0,5,45,12,3,14,20,1,'#7cc78a','','Siewy wiosenne wybijają w kwiat, dlatego zacznij, gdy dni przestają się wydłużać.','Zwarte rozety o wysokości około 15 cm.'],
+['kohlrabi','Kalarepa','round','d',0,-3,55,16,3,18,20,1,'#9fce7a','','Podlewaj regularnie, bo inaczej zdrewnieje.','Najwyżej wielkość piłki tenisowej.'],
+['calabrese','Brokuły','leaf','i',5,-7,65,20,2,24,40,1,'#3d8a5f','','Po ścięciu głównej róży przez kilka tygodni wyrastają mniejsze, boczne.','Pąki są zwarte i zielone, jeszcze nie żółkną.'],
+['cabbage','Kapusta letnia','leaf','i',5,-8,75,24,3,28,40,1,'#6fb58a','','Od pierwszego dnia chroń siatką przed gołębiami i bielinkami.','Główki są twarde.'],
+['kale','Jarmuż','leaf','i',5,-3,70,120,16,50,45,1,'#4f7d5a','','Jeden lub dwa siewy wystarczą na całą zimę.','Zrywaj dolne liście, gdy są wielkości dłoni.'],
+['garlic','Czosnek ozimy','round','d',0,0,0,21,0,0,15,3,'#e9dcec','once autumn plant','Ząbki sadź jesienią, bo potrzebują chłodu, żeby podzielić się na główki. Plon przechowuje się miesiącami.','Dolna jedna trzecia liści zżółkła.']
+].map(a=>Object.fromEntries(K.map((k,i)=>[k,a[i]])));
+const C=Object.fromEntries(crops.map(c=>[c.id,c]));
+const PLN=Object.fromEntries(crops.map(c=>[c.id,[c.name,c.tip,c.sign]]));
+const ENG={
+carrot:['Carrots','Sow thinly where they will grow, in stone-free soil, then thin to 5 cm. Cover with fine mesh against carrot fly. Carrots dislike being transplanted.','Shoulders about 2 cm across at the soil surface. Pull a test one.'],
+beetroot:['Beetroot','Each seed is a cluster, so thin to the strongest seedling. Very early sowings may run to flower; choose a bolt-resistant variety.','Golf ball to tennis ball size.'],
+radish:['Radishes','Little and often: they turn woody within days. In midsummer give them shade and water.','About 2 cm across, usually 4 to 5 weeks from sowing.'],
+lettuce:['Lettuce','Germination fails in hot soil above about 25°C, so sow in the cool of the evening in summer.','Hearts feel firm, or pick outer leaves earlier.'],
+spinach:['Spinach','Bolts in long hot days. Spring and late summer sowings do best.','Leaves as long as your palm. Pick the outside ones.'],
+rocket:['Rocket','Cover against flea beetle, which peppers leaves with holes.','Leaves 8 to 10 cm long.'],
+chard:['Chard','One spring and one late summer sowing usually cover most of the year.','Pick outer stems once 20 cm tall.'],
+coriander:['Coriander','Sow in place, since disturbed roots bolt.','Stems 12 to 15 cm tall.'],
+peas:['Peas','Put supports in at sowing. Late sowings suffer from mildew in dry soil.','Pods full but still glossy. Pick every two days.'],
+broad:['Broad beans','Pinch out the tips when the first pods form to deter blackfly.','Pods feel lumpy; the scar on each bean is still green.'],
+french:['French beans, dwarf','Needs soil above about 12°C. Slugs love the seedlings.','Pods snap cleanly, before beans bulge.'],
+runner:['Runner beans','Water well at flowering. Two sowings a month apart are plenty.','Pods about 20 cm long and still smooth.'],
+courgette:['Courgettes','A second sowing about six weeks later takes over when the first plants tire.','10 to 15 cm long. Check every other day.'],
+cucumber:['Cucumbers, outdoor','Harden off for ten days before planting out.','Even green. Pick small for pickling, larger for salads.'],
+tomato:['Tomatoes','One sowing crops for weeks. Mix early and late varieties to spread it instead.','Full colour and a slight give.'],
+pepper:['Peppers','Best under cover in cool areas. One sowing is enough.','Glossy and full size; green ones are fine.'],
+sweetcorn:['Sweetcorn','Plant in blocks, never a single row, so wind can pollinate it.','Tassels brown, and a pricked kernel runs milky.'],
+squash:['Winter squash','One sowing: it needs the whole summer and then stores for months.','Skin resists a fingernail and the stalk is corky.'],
+potato:['Early potatoes','Plant sprouted tubers. Cover shoots with soil or fleece if frost is forecast.','Flowers open; feel for egg-sized tubers.'],
+onion:['Onions from sets','One planting. They swell with day length, so late ones stay small, then the crop stores.','Tops flop and yellow.'],
+spring:['Spring onions','Hardy types sown in late summer can stand over winter.','Pencil thick.'],
+leek:['Leeks','Drop into 15 cm deep holes and water in. One sowing stands through winter.','2 cm thick or more. Lift as needed.'],
+parsnip:['Parsnips','Use fresh seed each year; it can take four weeks to come up.','Leaves die back. Frost makes them sweeter.'],
+turnip:['Turnips','Quick and best small. Mesh keeps cabbage root fly off.','Golf ball to tennis ball size.'],
+pak:['Pak choi','Spring sowings bolt, so start once the days stop getting longer.','Firm heads about 15 cm tall.'],
+kohlrabi:['Kohlrabi','Keep watering or it goes woody.','Tennis ball size at most.'],
+calabrese:['Broccoli, calabrese','After cutting the main head, side shoots follow for a few weeks.','Buds tight and green, before any yellow.'],
+cabbage:['Summer cabbage','Net against pigeons and butterflies from day one.','Hearts feel solid.'],
+kale:['Kale','One or two sowings feed you all winter.','Pick lower leaves at hand size.'],
+garlic:['Garlic','Plant cloves in autumn, since they need cold to split into bulbs. One planting stores for months.','Lower third of the leaves has yellowed.']
+};
+const STATIC={
+'Widoki':'Views',
+'Plan':'Stagger',
+'Mój ogród':'My garden',
+'Co siać':'What to sow',
+'Warzywo':'Crop',
+'Pierwszy termin':'First sowing',
+'Liczba terminów':'Number of sowings',
+'Odstęp w dniach':'Days apart',
+'Równe odstępy między':'Space evenly by',
+'Zbiorami':'Harvest date',
+'Siewami':'Sowing date',
+'Długość rzędu, m':'Row length, metres',
+'Grządka w wybranym dniu':'The bed on the chosen date',
+'Data pokazana na grządce':'Date shown in the bed',
+'Wypełnij sezon':'Fill the season',
+'Daty zbiorów są szacunkowe. Opierają się na typowej długości uprawy, skorygowanej o przeciętne ciepło wynikające z dat przymrozków. Pogoda i odmiana mogą je przesunąć o dwa lub trzy tygodnie, więc sprawdź też opakowanie nasion.':'Harvest dates are estimates. They use typical days to maturity, slowed or sped up by the average warmth your frost dates imply. Weather and variety can shift them by two or three weeks, so check the seed packet.',
+'Zapisz przypomnienia do kalendarza':'Save calendar reminders',
+'Znajdź warzywo':'Find a crop',
+'Marchew, fasolka, sałata':'Carrot, beans, lettuce',
+'Odmiana':'Variety',
+'Grządka lub miejsce':'Bed or place',
+'Data siewu lub sadzenia':'Sowing date',
+'Etap':'Stage',
+'Zaplanowane':'Planned',
+'Wysiane lub posadzone':'Sown',
+'Rozsada wysadzona':'Planted out',
+'Zakończone':'Finished',
+'Własna data zbioru':'Ready date, if you know better',
+'Notatki':'Notes',
+'Zapisz':'Save',
+'Anuluj':'Cancel',
+'Usuń':'Delete',
+'Daty przymrozków':'Your frost dates',
+'Od tych dwóch dat zależą wszystkie podpowiedzi. Zacznij od najbliższego regionu, a potem popraw daty. Sąsiedzi i działkowcy z okolicy wiedzą najlepiej.':'Every suggestion hangs on these two dates. Start from the closest region, then adjust: neighbours and local growing groups know best.',
+'Region, daty przybliżone':'Region, approximate',
+'Przeciętny ostatni przymrozek wiosną':'Average last frost in spring',
+'Miesiąc ostatniego przymrozku':'Last frost month',
+'Dzień ostatniego przymrozku':'Last frost day',
+'Przeciętny pierwszy przymrozek jesienią':'Average first frost in autumn',
+'Miesiąc pierwszego przymrozku':'First frost month',
+'Dzień pierwszego przymrozku':'First frost day',
+'Zapisz daty':'Save dates'};
+
+const regs=[[['Anglia, środek i północ','UK, Midlands and north England'],4,1,9,15],[['Anglia, południe','UK, south England'],3,20,9,30],[['Szkocja','Scotland'],4,18,9,5],[['Irlandia','Ireland'],4,1,9,20],[['Polska zachodnia','Poland, west'],4,5,9,15],[['Polska centralna','Poland, centre'],4,12,9,8],[['Polska południowa (Kraków, Śląsk, Rzeszów)','Poland, south (Kraków, Silesia, Rzeszów)'],4,8,9,10],[['Góry na południu Polski (Podhale)','Poland, southern mountains (Podhale)'],4,25,8,20],[['Polska północno-wschodnia','Poland, north-east'],4,20,8,28],[['Niemcy','Germany'],4,8,9,15],[['Francja, północ','France, north'],3,20,9,30],[['USA, okolice strefy 5','US, about zone 5'],4,12,9,2],[['USA, okolice strefy 6','US, about zone 6'],4,1,9,15],[['USA, okolice strefy 7','US, about zone 7'],3,10,10,1],[['USA, okolice strefy 8','US, about zone 8'],2,20,10,15],[['Australia, Melbourne','Australia, Melbourne'],8,20,4,25],[['Nowa Zelandia, Christchurch','New Zealand, Christchurch'],9,12,4,1]];
+let F={lm:4,ld:8,fm:9,fd:10,set:false},S={crop:'carrot',mode:'even',row:2},recs=[],month=null,scrubAt=null,ready=false,db=null,cur=null,rowsNow=[],winNow=null;
+
+/* growing engine */
+const env=y=>{const L=D(y,F.lm,F.ld);let f=D(y,F.fm,F.fd);if(f<=L)f=D(y+1,F.fm,F.fd);return{L,F:f,M:(L+f)/2}};
+const rate=(e,c,d)=>{const B=9.5,A=11.5-B*Math.cos(Math.PI*(e.F-e.L)/365),T=A+B*Math.cos(2*Math.PI*(d-e.M)/365);return c.flag.includes('warm')?Math.min(1.2,Math.max(.02,(T-8)/8)):Math.min(1.2,Math.max(.03,(T-4)/12))};
+const grow=(c,e,y,sow,outAt)=>{
+ let out=c.how==='i'?(outAt??Math.max(sow+c.ind*7,e.L+(c.flag.includes('warm')?7:-21))):null,r;
+ if(c.flag.includes('autumn'))r=env(y+1).L+70;
+ else{r=out??sow;for(let u=0;u<c.units&&r<sow+420;r++)u+=rate(e,c,r)}
+ const lim=c.flag.includes('autumn')?r+c.pick:e.F+c.tol*7;
+ return{sow,out,ready:r,end:Math.max(r+5,Math.min(r+c.pick,lim)),lim}};
+let memo={};
+const win=(c,y)=>memo[c.id+y]??=(()=>{const e=env(y);if(c.flag.includes('autumn'))return{s:e.F-14,e:e.F+42,y};
+ const s=e.L+c.from*7;let last=null;for(let d=s;d<e.F;d++){const g=grow(c,e,y,d);if(g.ready<=g.lim)last=d;else break}return last===null?{none:1}:{s,e:last,y}})();
+const winAt=(c,d)=>{const w=[-2,-1,0,1,2].map(k=>win(c,yr(d)+k)).filter(w=>!w.none);return w.find(w=>d>=w.s&&d<=w.e)||w.find(w=>w.s>d)};
+const near=(c,d)=>{const w=[-2,-1,0,1,2].map(k=>win(c,yr(d)+k)).filter(w=>!w.none),x=w=>d<w.s?w.s-d:d>w.e?d-w.e:0;return w.sort((a,b)=>x(a)-x(b))[0]};
+const make=(c,w,first,n,gap,mode)=>{const e=env(w.y),a=[];let d=first;
+ while(a.length<n&&d<=w.e){a.push(grow(c,e,w.y,d));const t=a[a.length-1];
+  if(mode==='fixed')d+=gap;else{do d++;while(d<=w.e&&grow(c,e,w.y,d).ready<t.ready+gap)}}
+ return a};
+const recG=r=>{const c=C[r.crop],w=near(c,r.sow)||{y:yr(r.sow)},g=grow(c,env(w.y),w.y,r.sow,r.outOn??undefined);if(r.ready){g.end=r.ready+Math.max(5,g.end-g.ready);g.ready=r.ready}return g};
+
+/* drawing */
+const fr=[-52,-26,0,26,52].map((a,i)=>`<path d="M0 0Q${a*.15} -45 ${a} ${-78+Math.abs(a)*.5}" fill="none" stroke="${i%2?'#3f8f35':'#63b04c'}" stroke-width="6" stroke-linecap="round" transform="scale(.75 1)"/>`).join('');
+const plant=(c,p)=>{const k=c.color;if(p<=0)return'';if(p<.04)return'<ellipse cy="9" rx="3" ry="4" fill="#f3d7a6"/>';
+ const s=.14+.86*Math.min(1,p);let g='';
+ if(c.kind==='root')g=fr+`<path d="M-13 0C-15 26-6 56 0 78C6 56 15 26 13 0C8-6-8-6-13 0Z" fill="${k}"/><path d="M3 -3C9 -3 13 0 13 0C15 26 6 56 0 78C5 50 8 20 3 -3Z" fill="#0002"/><path d="M-11 16h9M-9 30h7M1 42h6M-6 50h5" stroke="#0003" stroke-width="2"/>`;
+ else if(c.kind==='round')g=fr+`<path d="M0 44V66" stroke="${k}" stroke-width="3"/><circle cy="20" r="25" fill="${k}"/><path d="M8 -4A25 25 0 0 1 8 44A34 34 0 0 0 8 -4" fill="#0002"/>`;
+ else if(c.kind==='tuber')g=fr+[[-20,28,14],[14,24,12],[-2,48,15],[24,50,10]].map(q=>`<path d="M0 0L${q[0]} ${q[1]}" stroke="#c9a27a" stroke-width="2"/><ellipse cx="${q[0]}" cy="${q[1]}" rx="${q[2]}" ry="${q[2]*.75}" fill="${k}"/>`).join('');
+ else{g='<path d="M0 0V38M0 12L-16 34M0 16L15 38" stroke="#c9a27a" stroke-width="2.5" fill="none"/>';
+  if(c.kind==='leaf')g+=[-75,75,-48,48,-22,22,0].map((a,i)=>`<g transform="rotate(${a})"><ellipse cy="-31" rx="15" ry="32" fill="${k}"/><path d="M0 0V-52" stroke="#fff6" stroke-width="2"/><ellipse cx="6" cy="-31" rx="8" ry="28" fill="#0001"/></g>`).join('');
+  else g+='<path d="M0 0C-4 -30 4 -60 0 -92" stroke="#3f8f35" stroke-width="5" fill="none"/>'+[[-15,-24,-25],[16,-38,25],[-15,-56,-25],[14,-70,25],[0,-90,0]].map(q=>`<ellipse cx="${q[0]}" cy="${q[1]}" rx="17" ry="9" fill="#5aa845" transform="rotate(${q[2]} ${q[0]} ${q[1]})"/>`).join('')+(p>.75?[[-13,-36],[15,-52],[-10,-70]].map(q=>`<ellipse cx="${q[0]}" cy="${q[1]}" rx="6.5" ry="11" fill="${k}" stroke="#fff5"/>`).join(''):'')}
+ return`<g transform="scale(${s.toFixed(3)})">${g}</g>`};
+const bed=()=>{const c=C[S.crop],d=+$('scrub').value;$('when').textContent=lg(d);
+ $('bed').innerHTML=rowsNow.map((g,i)=>{const p=d<g.sow?0:d>g.end?0:Math.min(1,.02+(d-g.sow)/(g.ready-g.sow)),st=d<g.sow?t('Jeszcze nie w ziemi','Not in yet'):d>g.end?t('Po zbiorach','Finished'):d>=g.ready?t('Gotowe do zbioru','Ready to pick'):g.out&&d<g.out?t('Rozsada','Under cover'):t('Rośnie, ','Growing, ')+Math.round((d-g.sow)/(g.ready-g.sow)*100)+'%';
+ return`<div><svg width="84" height="188" viewBox="-42 -100 84 188" aria-hidden="true">${plant(c,p)}</svg><b>${sad(c)?t('Sadzenie','Plant'):t('Siew','Sow')} ${sh(g.sow)}</b>${st}</div>`}).join('')};
+
+/* timeline */
+const tl=(rows)=>{if(!rows.length)return'';const lo=Math.min(...rows.map(r=>r.sow)),hi=Math.max(...rows.map(r=>r.end)),a=D(yr(lo),mo(lo),1),b=D(yr(hi),mo(hi)+1,1),P=d=>((d-a)/(b-a)*100).toFixed(2)+'%',W=(x,y)=>`left:${P(x)};width:${((y-x)/(b-a)*100).toFixed(2)}%`;
+ const ms=[];for(let y=yr(a),m=mo(a),d=a;d<b;d=D(y,++m,1))ms.push(d);const step=Math.ceil(ms.length/8),now=today(),gl=ms.slice(1).map(d=>`<s style="left:${P(d)}"></s>`).join('')+(now>a&&now<b?`<s class="now" style="left:${P(now)}" title="${t('Dzisiaj','Today')}"></s>`:'');
+ return`<div class="r h"><span></span><div class="t m">${ms.map((d,i)=>i%step?'':`<span style="left:${P(d)}">${MN[mo(d)]}</span>`).join('')}</div></div>`+rows.map(r=>{const tag=r.id?'button':'div';return`<${tag} class="r"${r.id?` data-edit="${esc(r.id)}"`:''}><span><b>${esc(r.label)}</b><small>${esc(r.sub)}</small></span><span class="t" style="--c:${r.color}">${r.out?`<i class="ind" style="${W(r.sow,Math.min(r.out,r.ready))}"></i><i style="${W(Math.min(r.out,r.ready),r.ready)}"></i>`:`<i style="${W(r.sow,r.ready)}"></i>`}<u style="${W(r.ready,r.end)}"></u>${gl}</span></${tag}>`}).join('')+`<p class="soft" style="font-size:14px;margin-top:6px">${t('Zielony to wzrost, paski to rozsada pod osłoną, a kolor warzywa to czas zbioru.','Green is growing, stripes are under cover, and the crop’s own colour is picking time.')}</p>`};
+
+/* stagger view */
+const pickCrop=(id,first)=>{const c=C[id],w=winAt(c,first??today());S.crop=id;S.gap=c.gap||21;S.first=w?Math.max(w.s,first??today()):today();
+ S.n=c.flag.includes('once')?1:w?Math.min(6,make(c,w,S.first,20,S.gap,S.mode).length):1;scrubAt=null};
+const fields=()=>{$('crop').value=S.crop;$('first').value=iso(S.first);$('n').value=S.n;$('gap').value=S.gap;$('mode').value=S.mode;$('row').value=S.row};
+const word=(c)=>c.name.split(',')[0];
+const stagger=()=>{const c=C[S.crop],w=winNow=near(c,S.first);rowsNow=w?make(c,w,S.first,S.n,S.gap,S.mode):[];
+ let msg='';
+ if(!w)msg=`${word(c)}: ${t('ustawiony okres bez przymrozków jest za krótki na uprawę w gruncie.','the frost-free season you set looks too short to grow this outdoors.')}`;
+ else if(S.first<w.s||S.first>w.e)msg=t(`${word(c)}: ${lg(S.first)} to termin poza zwykłym okresem. Wybierz datę od ${lg(w.s)} do ${lg(w.e)}.`,`${word(c)}: ${lg(S.first)} is outside the usual window. Choose a date from ${lg(w.s)} to ${lg(w.e)}.`);
+ else if(rowsNow.length<S.n)msg=t(`Liczba terminów, które się mieszczą: ${rowsNow.length} z ${S.n}. Ostatnia sensowna data to ${lg(w.e)}.`,`Only ${rowsNow.length} of ${S.n} sowings fit. The last useful date is ${lg(w.e)}.`);
+ else if(c.flag.includes('once')&&S.n>1)msg=`${word(c)}: ${t('rozkładanie na kilka terminów rzadko się opłaca. Zwykle wystarczy jeden.','staggering rarely pays off. One sowing is usually enough.')}`;
+ if(rowsNow.length&&c.flag.includes('heat')){const m=env(w.y).M,h=rowsNow.filter(g=>g.sow>m-55&&g.sow<m+10);if(h.length)msg+=(msg?' ':'')+t(`${h.length>1?`Siewy od ${sh(h[0].sow)} do ${sh(h[h.length-1].sow)} wypadają`:`Siew ${sh(h[0].sow)} wypada`} w najdłuższe i najgorętsze dni, więc rośliny mogą wybić w kwiat. Wybierz cień lub odporną odmianę.`,`${h.length>1?`Sowings from ${sh(h[0].sow)} to ${sh(h[h.length-1].sow)} fall`:`The sowing on ${sh(h[0].sow)} falls`} in the hottest, longest days and may bolt. Choose shade or a bolt-resistant variety.`)}
+ $('warn').textContent=msg;$('warn').hidden=!msg;
+ const A=rowsNow[0],Z=rowsNow[rowsNow.length-1];
+ $('head').textContent=A?`${word(c)} ${t('od','from')} ${sh(A.ready)} ${t('do','to')} ${sh(Math.max(...rowsNow.map(g=>g.end)))}`:`${word(c)}: ${t('żaden termin nie pasuje','no date fits')}`;
+ const holes=rowsNow.slice(1).map((g,i)=>[Math.max(...rowsNow.slice(0,i+1).map(x=>x.end)),g.ready]).filter(x=>x[1]-x[0]>1);
+ $('sub').textContent=!A?t('Zmień poniżej datę lub warzywo.','Change the date or crop below.'):rowsNow.length===1?`${runs(1,c)}: ${lg(A.sow)}. `+t('Zbiory po około # tyg.','Ready about # weeks later.').replace('#',Math.round((A.ready-A.sow)/7)):`${runs(rowsNow.length,c)} ${t('od','from')} ${sh(A.sow)} ${t('do','to')} ${lg(Z.sow)}. `+(holes.length?`${t('Przerwy w zbiorach','Gaps with nothing to pick')}: ${holes.map(h=>sh(h[0])+t(' do ',' to ')+sh(h[1])).join(', ')}. ${t('Zmniejsz odstęp, żeby je zamknąć.','Reduce the days apart to close them.')}`:t('Kolejne zbiory zaczynają się, zanim skończą się poprzednie.','Each one takes over before the last runs out.'));
+ $('scrub').disabled=!A;$('bedbox').hidden=!A;
+ if(A){$('scrub').min=A.sow;$('scrub').max=Math.max(...rowsNow.map(g=>g.end));$('scrub').value=scrubAt??A.ready}bed();
+ $('prev').innerHTML=tl(rowsNow.map((g,i)=>({...g,color:c.color,label:(sad(c)?t('Sadzenie ','Plant '):t('Siew ','Sow '))+sh(g.sow),sub:(g.out?t('Wysadzenie ','Plant out ')+sh(g.out)+t(', zbiór ',', ready '):t('Zbiór ','Ready '))+sh(g.ready)})));
+ const per=Math.max(1,Math.round(S.row*100/c.cm));
+ $('facts').innerHTML=`<div><h3>${sad(c)?t('Kiedy sadzić','When to plant'):t('Kiedy siać','When to sow')}</h3><p>${w?`${t('Od ','')}${lg(w.s)} ${t('do','to')} ${lg(w.e)}`:t('Brak odpowiedniego okresu','No window')}${c.how==='i'?t(`. Siej do doniczek pod osłoną, a rozsadę wysadź po około ${c.ind} tyg.`,`. Start in pots under cover, plant out about ${c.ind} weeks later.`):t(', od razu do gruntu.',', straight into the ground.')}</p></div><div><h3>${t('Jeden termin','Each sowing')}</h3><p>${t(`Głębokość ${nf(c.depth)} cm, co ${c.cm} cm w rzędzie. Rząd ${nf(S.row)} m to około ${pl(per,'roślina','rośliny','roślin')}, razem ${per*rowsNow.length}.`,`${nf(c.depth)} cm deep, ${c.cm} cm between plants. A ${nf(S.row)} m row holds about ${en(per,'plant')}, so ${per*rowsNow.length} in total.`)}</p></div><div><h3>${t('Po czym poznać, że gotowe','Ready when')}</h3><p>${c.sign}</p></div><div><h3>${t('Wskazówka','Growing tip')}</h3><p>${c.tip}</p></div>`;
+ btns()};
+const btns=()=>{const n=rowsNow.length;$('add').disabled=!ready||!n;$('add').textContent=n?t('Dodaj do ogrodu: ','Add to my garden: ')+runs(n,C[S.crop]):t('Nie ma czego dodać','Nothing to add');$('store').textContent=ready?(db?'':t('Zapis tylko w tej przeglądarce.','Saved in this browser only.')):t('Otwieram zapisany ogród…','Opening your saved garden…')};
+
+/* garden view */
+const nm=r=>word(C[r.crop])+(r.variety?', '+r.variety:''),low=r=>nm(r).replace(/^./,x=>x.toLowerCase());
+const place=r=>[nf(r.row)+' m',r.bed].filter(Boolean).join(', ');
+const todo=()=>{const a=[];for(const r of recs){const g=recG(r),c=C[r.crop];if(r.status==='planned')a.push({d:r.sow,r,v:sad(c)?t('Posadź','Plant'):t('Wysiej','Sow'),b:sad(c)?t('Posadzone','Planted'):t('Wysiane','Sown'),s:'sown'});else if(r.status==='sown'&&c.how==='i')a.push({d:g.out,r,v:t('Wysadź rozsadę','Plant out'),b:t('Wysadzone','Planted out'),s:'out'});else if(r.status!=='done')a.push({d:g.ready,r,v:t('Zacznij zbierać','Start picking'),b:t('Zebrane','All picked'),s:'done',x:g.end})}return a.sort((x,y)=>x.d-y.d)};
+const rel=(d,x)=>{const n=d-today();return n===0?t('Dzisiaj','Today'):n===1?t('Jutro','Tomorrow'):n>1?(n<21?t(`Za ${n} dni, `,`In ${n} days, `):'')+lg(d):x&&today()<=x?t(`Gotowe od ${lg(d)}, najlepsze do ${lg(x)}`,`Ready since ${lg(d)}, best before ${lg(x)}`):t(`Termin minął ${lg(d)}`,`Was due ${lg(d)}`)};
+const garden=()=>{$('gstate').textContent=!ready?t('Otwieram zapisany ogród…','Opening your saved garden…'):db?'':t('Zapis tylko w tej przeglądarce, więc inne urządzenia go nie zobaczą.','Saved in this browser only, so other devices will not see it.');$('gstate').hidden=!$('gstate').textContent;
+ $('ics').hidden=!recs.length||!dl;
+ if(!recs.length){$('tasks').innerHTML=ready?`<div class="empty"><h2>${t('Nic tu jeszcze nie ma','Nothing planned yet')}</h2><p>${t('Zaplanuj kilka siewów i dodaj je tutaj. Powstanie lista tego, co siać, wysadzać i zbierać, a daty zbiorów zmienią się, gdy posiejesz wcześniej lub później.','Plan a run of sowings and add it here. You will get a list of what to sow, plant out and pick, with harvest dates that update when you sow early or late.')}</p><button class="go" data-go="stagger">${t('Zaplanuj marchew','Plan carrots')}</button></div>`:'';$('line').innerHTML='';return}
+ const all=todo(),soon=all.filter(x=>x.d<=today()+14),show=soon.length?soon:all.slice(0,4);
+ $('tasks').innerHTML=`<h2 style="margin-bottom:12px">${soon.length?t('Do zrobienia w ciągu dwóch tygodni','Do in the next two weeks'):all.length?t('Najbliższe prace','Coming up next'):t('Wszystko zebrane','Everything is picked')}</h2>`+show.map(x=>`<div class="task"><div><b>${x.v}: ${esc(low(x.r))}</b><br><span class="${x.d<today()&&x.s!=='done'?'warn':'soft'}">${rel(x.d,x.x)}</span> <span class="soft">· ${esc(place(x.r))}</span></div><button data-id="${esc(x.r.id)}" data-s="${x.s}">${x.b}</button></div>`).join('');
+ const lab={planned:t('Plan','Planned'),sown:t('W uprawie od','Sown'),out:t('Wysadzone, siew','Planted out, sown'),done:t('Zakończone, start','Finished, sown')};
+ $('line').innerHTML=`<h2 style="margin-bottom:6px">${t('Wszystkie uprawy','All sowings')}</h2><p class="soft">${t('Wybierz uprawę, żeby ją zmienić.','Select one to edit it.')}</p>`+tl(recs.slice().sort((a,b)=>(a.status==='done')-(b.status==='done')||a.sow-b.sow).map(r=>{const g=recG(r);return{...g,id:r.id,color:C[r.crop].color,label:nm(r),sub:`${lab[r.status]} ${sh(r.sow)}, ${t('zbiór','ready')} ${sh(g.ready)}`}}))};
+
+/* month view */
+const calendar=()=>{const n=today(),y0=yr(n),m0=mo(n),at=m=>{const y=m<m0?y0+1:y0;return[Math.max(n,D(y,m,1)),D(y,m+1,0)]},hit=m=>{const[a,b]=at(m);return crops.map(c=>{const w=winAt(c,a);if(!w||w.s>b)return;const s=Math.max(w.s,a);return{c,w,g:grow(c,env(w.y),w.y,s)}}).filter(Boolean).sort((p,q)=>p.w.e-q.w.e)};
+ if(month===null){month=m0;for(let i=0;i<12&&!hit(month).length;i++)month=(month+1)%12}
+ const q=plain($('q').value.trim());
+ const h=q?crops.filter(c=>plain(c.name+' '+(lang==='pl'?ENG:PLN)[c.id][0]).includes(q)).map(c=>{const w=winAt(c,n);return w&&{c,w,g:grow(c,env(w.y),w.y,Math.max(w.s,n))}}).filter(Boolean):hit(month);
+ $('mhead').textContent=q?t('Znalezione warzywa','Matching crops'):t(`Co siać i sadzić: ${MO[month].toLowerCase()}`,`What to sow in ${MO[month]}`);
+ $('months').innerHTML=[...Array(12)].map((_,i)=>(m0+i)%12).map(m=>`<button data-m="${m}" aria-pressed="${m===month&&!q}">${MO[m]}</button>`).join('');
+ $('list').innerHTML=h.map(({c,w,g})=>`<div class="crop"><div><b>${c.name}</b><br>${sad(c)?t('Sadzenie','Plant'):t('Siew','Sow')} ${sh(g.sow)}${c.how==='i'?t(' pod osłoną',' under cover'):''}, ${t('zbiór około','ready about')} ${lg(g.ready)}<br><span class="soft">${t('Okres od','Window')} ${sh(w.s)} ${t('do','to')} ${sh(w.e)}. ${c.flag.includes('once')?t('Wystarczy jeden termin.','One sowing is enough.'):t(`Rozłóż zbiory mniej więcej co ${c.gap} dni.`,`Stagger harvests about ${c.gap} days apart.`)}</span></div><button data-plan="${c.id}" data-d="${g.sow}">${t('Zaplanuj','Plan')}</button></div>`).join('')||`<p>${q?t('Nie ma takiego warzywa. Wpisz krótsze słowo.','No crop matches that. Try a shorter word.'):t('Przy Twoich datach przymrozków nic z listy nie pasuje do tego miesiąca. Wybierz inny.','Nothing on the list suits this month with your frost dates. Pick another month.')}</p>`};
+
+/* saving */
+const LK='sowing-planner-v1',put=()=>{try{localStorage.setItem(LK,JSON.stringify({recs,F}))}catch{}};
+let tt;const toast=(m,undo)=>{const el=$('toast');el.textContent=m;if(undo){const b=document.createElement('button');b.textContent=t('Cofnij','Undo');b.onclick=()=>{el.hidden=true;undo()};el.append(b)}el.hidden=false;clearTimeout(tt);tt=setTimeout(()=>el.hidden=true,7000)};
+const fail=()=>toast(t('Nie udało się zapisać. Sprawdź połączenie i spróbuj ponownie.','That did not save. Check your connection and try again.'));
+const save=async r=>{if(!db){recs=[...recs.filter(x=>x.id!==r.id),r];put();garden();return true}try{const{id,...v}=r;await db.doc('sowings/'+id).set(v);return true}catch{fail();return false}};
+const del=async id=>{if(!db){recs=recs.filter(x=>x.id!==id);put();garden();return true}try{await db.doc('sowings/'+id).delete();return true}catch{fail();return false}};
+const okRec=r=>C[r.crop]&&Number.isFinite(r.sow);
+const okF=f=>f&&['lm','ld','fm','fd'].every(k=>Number.isInteger(f[k]));
+const setF=f=>{F=f;memo={};frostBtn();month=null;if(!touched)pickCrop(S.crop);fields();render()};
+const frostBtn=()=>$('frost').textContent=t(`${F.set?'Przymrozki:':'Ustaw daty przymrozków:'} do ${F.ld} ${ms(F.lm)}, od ${F.fd} ${ms(F.fm)}`,`${F.set?'Frost:':'Set your frost dates:'} until ${F.ld} ${ms(F.lm)}, from ${F.fd} ${ms(F.fm)}`);
+let dl=null,touched=false;
+const local=()=>{try{const o=JSON.parse(localStorage.getItem(LK)||'{}');recs=(o.recs||[]).filter(okRec);if(okF(o.F))setF(o.F)}catch{}ready=true;btns();garden();land()};
+let landed=false;const land=()=>{if(!landed&&!location.hash&&recs.length)view('garden');landed=true};
+const connect=async()=>{const cl=window.claude;if(!cl?.use){dl={save:async({filename,data})=>{const a=document.createElement("a");a.href=URL.createObjectURL(data);a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e4)}};return local()}
+ cl.use('downloads').then(d=>{dl=d;garden()}).catch(()=>{});
+ const late=setTimeout(()=>{if(!ready)$('store').textContent=$('gstate').textContent=t('Zapisany ogród otwiera się powoli. Możesz w tym czasie planować.','Your saved garden is slow to open. You can keep planning meanwhile.')},10000);
+ let d=null;try{d=await cl.use('db')}catch{}
+ if(!d){clearTimeout(late);return local()}db=d;
+ const err=()=>{clearTimeout(late);$('store').textContent=$('gstate').textContent=t('Nie udało się otworzyć zapisanego ogrodu. Odśwież stronę, żeby spróbować ponownie.','Your saved garden could not be opened. Reload to try again.');$('gstate').hidden=false};
+ db.collection('sowings').onSnapshot(s=>{clearTimeout(late);recs=s.docs.map(x=>({...x.data(),id:x.id})).filter(okRec);if(!ready&&s.metadata?.fromCache&&!recs.length)return;ready=true;btns();garden();land()},err);
+ db.doc('garden/frost').onSnapshot(s=>{if(s.exists&&okF(s.data()))setF({...s.data()})},()=>{})};
+
+/* events */
+const view=v=>{if(!$('v-'+v))v='stagger';cur=v;for(const x of['stagger','garden','calendar']){$('v-'+x).hidden=x!==v;const a=document.querySelector(`nav a[href="#${x}"]`);x===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')}};
+const render=()=>{stagger();garden();calendar()};
+const go=v=>{location.hash=v;view(v);scrollTo(0,0)};
+addEventListener('hashchange',()=>view(location.hash.slice(1)));
+
+$('crop').onchange=e=>{touched=true;pickCrop(e.target.value);fields();stagger()};
+const num=(id,k,lo,hi,int)=>$(id).oninput=e=>{const v=int?parseInt(e.target.value):parseFloat(e.target.value);if(!(v>=lo&&v<=hi))return;touched=true;S[k]=v;scrubAt=null;stagger()};
+num('n','n',1,20,1);num('gap','gap',1,90,1);num('row','row',.1,500);
+$('first').onchange=e=>{const d=un(e.target.value);if(d===null||yr(d)<2000||yr(d)>2100)return;touched=true;S.first=d;scrubAt=null;stagger()};
+$('mode').onchange=e=>{touched=true;S.mode=e.target.value;stagger()};
+$('scrub').oninput=e=>{scrubAt=+e.target.value;bed()};
+$('fill').onclick=()=>{if(!winNow)return;touched=true;if(S.first<winNow.s||S.first>winNow.e)S.first=winNow.s;S.n=Math.max(1,make(C[S.crop],winNow,S.first,20,S.gap,S.mode).length);fields();stagger()};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+$('add').onclick=async()=>{const a=rowsNow.map(g=>({id:uid(),crop:S.crop,sow:g.sow,row:S.row,status:'planned',variety:'',bed:'',note:''}));$('add').disabled=true;const ok=[];for(const r of a){if(await save(r))ok.push(r);else break}btns();if(!ok.length)return;if(ok.length===a.length)go('garden');toast(t(`Dodano do ogrodu: ${ok.length} z ${a.length}`,`Added to your garden: ${ok.length} of ${a.length}`),async()=>{for(const r of ok)await del(r.id)})};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const s=b.dataset;
+ if(s.m){month=+s.m;$('q').value='';calendar()}
+ else if(s.plan){touched=true;pickCrop(s.plan,+s.d);fields();stagger();go('stagger')}
+ else if(s.go)go(s.go);
+ else if(s.edit)open(s.edit);
+ else if(s.id){const r=recs.find(x=>x.id===s.id);if(!r)return;const n={...r,status:s.s};if(s.s==='sown'){n.sow=today()}if(s.s==='out')n.outOn=today();b.disabled=true;save(n).then(k=>{b.disabled=false;if(k)toast(s.s==='done'?t('Oznaczono jako zakończone','Marked as finished'):t(`Zapisano z dzisiejszą datą. Zbiór około ${lg(recG(n).ready)}.`,`Recorded for today. Ready about ${lg(recG(n).ready)}.`),()=>save(r))})}});
+let ed=null;
+const open=id=>{const r=ed=recs.find(x=>x.id===id);if(!r)return;$('et').textContent=C[r.crop].name;for(const k of['variety','bed','note','row','status'])$('e-'+k).value=r[k]??'';$('e-sow').value=iso(r.sow);$('e-ready').value=r.ready?iso(r.ready):'';$('e-status').options[2].hidden=C[r.crop].how!=='i';$('edit').showModal()};
+$('e-x').onclick=()=>$('edit').close();
+$('edit').querySelector('form').onsubmit=async e=>{e.preventDefault();const sow=un($('e-sow').value),rd=un($('e-ready').value);if(sow===null)return;if(rd!==null&&rd<=sow){toast(t('Data zbioru musi być późniejsza niż data siewu.','The ready date must be after the sowing date.'));$('edit').close();return}
+ const old=ed,n={...ed,sow,row:+$('e-row').value,ready:rd};for(const k of['variety','bed','note','status'])n[k]=$('e-'+k).value.trim();
+ if(n.status==='out')n.outOn=n.outOn??Math.max(today(),sow);else if(n.status!=='done')n.outOn=null;
+ if(await save(n)){$('edit').close();toast(t('Zapisano','Saved'),()=>save(old))}};
+$('e-del').onclick=async()=>{const r=ed;if(await del(r.id)){$('edit').close();toast(t('Usunięto uprawę','Sowing deleted'),()=>save(r))}};
+
+
+const fset=(a,b,c,d)=>{$('f-lm').value=a;$('f-ld').value=b;$('f-fm').value=c;$('f-fd').value=d};
+$('f-reg').onchange=e=>{const r=regs[e.target.value];if(r)fset(...r.slice(1))};
+$('frost').onclick=()=>{fset(F.lm,F.ld,F.fm,F.fd);$('f-err').textContent='';$('fd').showModal()};
+$('f-x').onclick=()=>$('fd').close();
+$('fd').querySelector('form').onsubmit=async e=>{e.preventDefault();const f={lm:+$('f-lm').value,ld:+$('f-ld').value,fm:+$('f-fm').value,fd:+$('f-fd').value,set:true};
+ const bad=(m,d)=>d>new Date(2025,m+1,0).getDate();let len=D(2025,f.fm,f.fd)-D(2025,f.lm,f.ld);if(len<=0)len+=365;
+ if(bad(f.lm,f.ld)||bad(f.fm,f.fd))return $('f-err').textContent=t('Ten miesiąc ma mniej dni.','That month has fewer days.');
+ if(len<60||len>330)return $('f-err').textContent=t('Okres bez przymrozków musi trwać od 60 do 330 dni. Sprawdź, czy daty nie są zamienione.','The frost-free season must be between 60 and 330 days. Check the two dates are the right way round.');
+ if(db){try{await db.doc('garden/frost').set(f)}catch{return $('f-err').textContent=t('Nie udało się zapisać. Spróbuj ponownie.','That did not save. Try again.')}}
+ setF(f);if(!db)put();$('fd').close()};
+$('q').oninput=calendar;
+$('ics').onclick=async()=>{const x=s=>String(s).replace(/[\\;,]/g,'\\$&').replace(/\n/g,'\\n'),day=n=>iso(n).replace(/-/g,''),L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Planer siewow//PL'],now=new Date().toISOString().replace(/[-:]|\.\d+/g,'');
+ const ev=(r,k,d,what)=>L.push('BEGIN:VEVENT',`UID:${r.id}-${k}@sowing-planner`,'DTSTAMP:'+now,'DTSTART;VALUE=DATE:'+day(d),'DTEND;VALUE=DATE:'+day(d+1),'SUMMARY:'+x(what+': '+low(r)),'DESCRIPTION:'+x(place(r)),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+t('Ogród','Garden'),'TRIGGER:PT9H','END:VALARM','END:VEVENT');
+ for(const r of recs){if(r.status==='done')continue;const g=recG(r);if(r.status==='planned')ev(r,'sow',r.sow,sad(C[r.crop])?t('Posadź','Plant'):t('Wysiej','Sow'));if(g.out&&r.status!=='out')ev(r,'out',g.out,t('Wysadź rozsadę','Plant out'));ev(r,'pick',g.ready,t('Zacznij zbierać','Start picking'))}
+ L.push('END:VCALENDAR');try{await dl.save({filename:t('ogrod.ics','garden.ics'),data:new Blob([L.join('\r\n')+'\r\n'],{type:'text/calendar'})})}catch{toast(t('Nie zapisano pliku kalendarza.','The calendar file was not saved.'))}};
+/* language */
+const texts=[];{const w=document.createTreeWalker(document.body,4);while(w.nextNode()){const n=w.currentNode,k=n.data.trim();if(STATIC[k])texts.push([v=>n.data=v,k])}
+ for(const el of document.querySelectorAll('[aria-label],[placeholder]'))for(const a of['aria-label','placeholder']){const k=el.getAttribute(a);if(STATIC[k])texts.push([v=>el.setAttribute(a,v),k])}}
+const setLang=l=>{lang=l;document.documentElement.lang=l;[MN,ML,MO]=MON[l];document.title=t('Planer siewów','Sowing planner');$('lang').value=l;
+ for(const[set,k]of texts)set(t(k,STATIC[k]));
+ for(const c of crops)[c.name,c.tip,c.sign]=(l==='pl'?PLN:ENG)[c.id];
+ $('crop').innerHTML=crops.map(c=>`<option value="${c.id}">${c.name}</option>`).join('');
+ for(const i of['f-lm','f-fm'])$(i).innerHTML=MO.map((m,k)=>`<option value="${k}">${m}</option>`).join('');
+ $('f-reg').innerHTML=`<option value="">${t('Wybierz region','Choose a region')}</option>`+regs.map((r,i)=>`<option value="${i}">${t(...r[0])}</option>`).join('')};
+$('lang').onchange=e=>{setLang(e.target.value);try{localStorage.setItem('sowing-planner-lang',lang)}catch{}$('toast').hidden=true;fields();frostBtn();render()};
+const start=s=>{let l;try{l=localStorage.getItem('sowing-planner-lang')}catch{}setLang(MON[l]?l:'pl');if(s?.S&&C[s.S.crop]){S=s.S;touched=true;scrubAt=s.scrubAt??null}else pickCrop('carrot');fields();frostBtn();render();view(location.hash.slice(1)||'stagger');connect()};
+window.claude?.hot?.snapshot?.(()=>({S,scrubAt}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script></body></html>
