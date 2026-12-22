@@ -17,3 +17,7 @@ Everything is in `index.html`. There is nothing to install or build: open the fi
 ## Po polsku
 
 Planer podpowiada, kiedy siać i sadzić 30 warzyw, kiedy będą gotowe i jak rozłożyć siewy, żeby zbiory następowały po sobie. Najpierw ustaw daty przymrozków. Dane zapisują się tylko w Twojej przeglądarce. Język zmienisz w prawym górnym rogu.
+
+## Licence
+
+[MIT](LICENSE)
