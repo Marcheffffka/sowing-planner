@@ -2,7 +2,7 @@
 <html lang="pl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Planer siewów</title>
-<meta name="claude:search" content="Planer warzywnika po polsku i angielsku, z przełącznikiem języka. Wybierz warzywo, na przykład marchew, sprawdź, kiedy je siać i kiedy będzie gotowe oraz jak rozłożyć siewy, żeby zbiory następowały po sobie. Prowadź dziennik siewów, wysadzania i zbiorów. Pokazuje rysunek grządki z suwakiem daty na pomarańczowym tle. Inaczej: kalendarz siewu, kalkulator siewów sukcesywnych, dziennik działki. Vegetable sowing planner in Polish and English.">
+<meta name="claude:search" content="Planer warzywnika po polsku i angielsku, z przełącznikiem języka. Wybierz warzywo, na przykład marchew, sprawdź, kiedy je siać i kiedy będzie gotowe oraz jak rozłożyć siewy, żeby zbiory następowały po sobie. Prowadź dziennik siewów, wysadzania i zbiorów. Pokazuje rysunek grządki z suwakiem daty na pomarańczowym tle. Pokazuje, ile azotu, fosforu i potasu warzywa biorą z gleby, i podpowiada zmianowanie na grządkach. Inaczej: kalendarz siewu, kalkulator siewów sukcesywnych, dziennik działki. Vegetable sowing planner in Polish and English.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#17100c);--ink:light-dark(#2a170c,#f7ebe0);--soft:light-dark(#6b5140,#c9b2a1);--line:light-dark(#e6dbd2,#46342a);--panel:light-dark(#f8f1ea,#241914);--sky:light-dark(#ff8b2e,#7d3508);--soil:light-dark(#4a2a18,#2c180d);--grow:light-dark(#86bd68,#4d7d38);--leaf:light-dark(#2f7a2c,#8fce74);--btn:light-dark(#22601f,#8fce74);--btnink:light-dark(#fff,#14210e);--bad:light-dark(#a32414,#ff9c87)}
@@ -52,11 +52,14 @@ input[type=range]{padding:0;background:none;border:0;accent-color:#ff8b2e}
 dialog{border:0;border-radius:16px;background:var(--bg);color:var(--ink);padding:22px;width:min(540px,calc(100vw - 24px))}dialog::backdrop{background:#0009}
 dialog form{display:grid;gap:14px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}
 #bd{max-height:calc(100dvh - 24px);overflow-y:auto}#bd>*{margin-bottom:14px}#bd textarea{width:100%;min-height:80px;font-size:16px;font-weight:400}#b-auto{max-height:190px;overflow-y:auto}#b-auto .task{padding:6px 0}#b-auto .task b{font-size:16px}#guard p{flex:1 1 300px}#guard{background:var(--panel);padding:14px;border-radius:14px}#guard[hidden]{display:none}#bd hr{border:0;border-top:1px solid var(--line)}
+.nut{display:grid;grid-template-columns:auto minmax(40px,1fr) auto;gap:4px 10px;align-items:center;font-size:14px;margin-top:8px;font-variant-numeric:tabular-nums}.nut i{height:10px;border-radius:0 4px 4px 0;background:light-dark(#c25708,#ff8b2e);width:var(--w)}
+.plot{border-radius:14px;overflow:hidden;background:var(--panel)}.plot header{background:var(--soil);color:#fff3e6;padding:16px 20px;display:grid;gap:8px}.plot header .y{display:grid;grid-template-columns:48px minmax(0,1fr);gap:8px;align-items:center}.plot header button{background:none;color:inherit;border-color:#fff5;min-height:44px;padding:4px 12px;text-align:left;font-weight:600}.plot header small{font-weight:400;font-size:14px}.plot .facts{background:none;display:flex;flex-wrap:wrap}.plot .facts>div{flex:1 1 240px}.plot .facts>div:last-child{flex:2 1 300px}.plot .facts .bar{margin-top:6px}.plot .facts .bar+p{margin-top:12px}.plot .facts p+p{margin-top:8px}
+details summary{cursor:pointer;padding:10px 0;font-weight:600}
 #toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:12px;display:flex;gap:12px;align-items:center;width:max-content;max-width:calc(100vw - 24px);z-index:5}#toast[hidden]{display:none}#toast button{flex:none;color:var(--ink)}
-@media(max-width:600px){.r{grid-template-columns:minmax(0,1fr);gap:2px;padding-block:5px}.r.h>span{display:none}.r b{display:inline;margin-right:8px}.t{height:26px}.form{grid-template-columns:1fr 1fr}.form .wide{grid-column:1/-1}}
+@media(max-width:600px){nav{gap:0}nav a{padding:10px 8px;font-size:15px;white-space:nowrap}.r{grid-template-columns:minmax(0,1fr);gap:2px;padding-block:5px}.r.h>span{display:none}.r b{display:inline;margin-right:8px}.t{height:26px}.form{grid-template-columns:1fr 1fr}.form .wide{grid-column:1/-1}}
 </style></head><body>
 <header><div class="in bar top">
-<nav aria-label="Widoki"><a href="#stagger">Plan</a><a href="#garden">Mój ogród</a><a href="#calendar">Co siać</a></nav>
+<nav aria-label="Widoki"><a href="#stagger">Plan</a><a href="#garden">Mój ogród</a><a href="#calendar">Co siać</a><a href="#soil">Gleba</a></nav>
 <div class="bar"><button id="frost"></button><select id="lang" aria-label="Język / Language"><option value="pl" lang="pl">Polski</option><option value="en" lang="en">English</option></select></div></div></header>
 <main>
 <section id="v-stagger">
@@ -68,11 +71,12 @@ dialog form{display:grid;gap:14px}.two{display:grid;grid-template-columns:1fr 1f
   <label>Odstęp w dniach<input type="number" id="gap" min="1" max="90" inputmode="numeric"></label>
   <label>Równe odstępy między<select id="mode"><option value="even">Zbiorami</option><option value="fixed">Siewami</option></select></label>
   <label>Długość rzędu, m<input type="number" id="row" min="0.1" max="500" step="0.1" inputmode="decimal"></label>
+  <label>Grządka<input id="where" list="beds" maxlength="60" autocomplete="off" placeholder="Nieobowiązkowo"></label>
  </div></div>
  <div class="bed" id="bedbox" tabindex="0" aria-label="Grządka w wybranym dniu"><div class="cols" id="bed"></div></div></div>
  <div class="scrub"><div class="in"><label><span id="when"></span><input type="range" id="scrub" aria-label="Data pokazana na grządce"></label></div></div>
  <div class="in body">
-  <p id="warn" class="warn" role="status"></p>
+  <p id="warn" class="warn" role="status"></p><p id="rot" class="warn" role="status" hidden></p>
   <div class="tl" id="prev"></div>
   <div class="bar"><button class="go" id="add"></button><button id="fill">Wypełnij sezon</button><span class="soft" id="store"></span></div>
   <div class="facts" id="facts"></div>
@@ -89,9 +93,17 @@ dialog form{display:grid;gap:14px}.two{display:grid;grid-template-columns:1fr 1f
  <label style="max-width:360px">Znajdź warzywo<input type="search" id="q" placeholder="Marchew, fasolka, sałata"></label>
  <div id="list"></div>
 </div></section>
-</main>
+<section id="v-soil" hidden><div class="in body">
+ <div class="bar" style="justify-content:space-between"><h1>Gleba i zmianowanie</h1><label>Sezon<select id="s-year"></select></label></div>
+ <p>Każde warzywo bierze z ziemi co innego. Tu widać, co rosło na każdej grządce, ile składników ubywa ze zbiorem i co najlepiej posadzić potem.</p>
+ <div id="s-free"></div><div id="s-beds" class="body" style="padding:0"></div>
+ <form id="s-past" class="facts" style="align-items:end"><div><h3>Co rosło wcześniej?</h3><p class="soft">Dodaj uprawy z poprzednich lat, a podpowiedzi będą trafniejsze.</p></div>
+  <label>Nazwa grządki<input id="p-bed" list="beds" maxlength="60" required autocomplete="off"></label><label>Warzywo<select id="p-crop"></select></label><label>Rok zbioru<select id="p-year"></select></label><button class="go">Dodaj do historii</button></form>
+ <p class="soft">Ilości to azot (N), fosfor (P₂O₅) i potas (K₂O) w zebranym plonie. Policzono je z tabel bawarskiego instytutu rolniczego LfL (2024) i urzędu rolnego Saksonii (czosnek), dla plonów towarowych i typowych odstępów między rzędami. W ogrodzie bywa ich mniej. To nie zastępuje badania gleby, które w Polsce robią okręgowe stacje chemiczno-rolnicze.</p>
+</div></section>
+</main><datalist id="beds"></datalist>
 <dialog id="edit"><form><h2 id="et"></h2>
- <div class="two"><label>Odmiana<input id="e-variety" maxlength="60"></label><label>Grządka lub miejsce<input id="e-bed" maxlength="60"></label></div>
+ <div class="two"><label>Odmiana<input id="e-variety" maxlength="60"></label><label>Grządka lub miejsce<input id="e-bed" list="beds" maxlength="60" autocomplete="off"></label></div>
  <div class="two"><label>Data siewu lub sadzenia<input type="date" id="e-sow" required></label><label>Długość rzędu, m<input type="number" id="e-row" min="0.1" max="500" step="0.1" required></label></div>
  <div class="two"><label>Etap<select id="e-status"><option value="planned">Zaplanowane</option><option value="sown">Wysiane lub posadzone</option><option value="out">Rozsada wysadzona</option><option value="done">Zakończone</option></select></label><label>Własna data zbioru<input type="date" id="e-ready"></label></div>
  <label>Notatki<input id="e-note" maxlength="300"></label>
@@ -199,6 +211,18 @@ kale:['Kale','One or two sowings feed you all winter.','Pick lower leaves at han
 garlic:['Garlic','Plant cloves in autumn, since they need cold to split into bulbs. One planting stores for months.','Lower third of the leaves has yellowed.']
 };
 const STATIC={
+'Gleba':'Soil',
+'Grządka':'Bed',
+'Nieobowiązkowo':'Optional',
+'Gleba i zmianowanie':'Soil and rotation',
+'Sezon':'Season',
+'Każde warzywo bierze z ziemi co innego. Tu widać, co rosło na każdej grządce, ile składników ubywa ze zbiorem i co najlepiej posadzić potem.':'Each crop takes something different from the ground. This shows what grew in each bed, how much leaves with the harvest, and what is best to grow next.',
+'Co rosło wcześniej?':'What grew here before?',
+'Dodaj uprawy z poprzednich lat, a podpowiedzi będą trafniejsze.':'Add crops from past years and the suggestions get better.',
+'Nazwa grządki':'Bed name',
+'Rok zbioru':'Harvest year',
+'Dodaj do historii':'Add to history',
+'Ilości to azot (N), fosfor (P₂O₅) i potas (K₂O) w zebranym plonie. Policzono je z tabel bawarskiego instytutu rolniczego LfL (2024) i urzędu rolnego Saksonii (czosnek), dla plonów towarowych i typowych odstępów między rzędami. W ogrodzie bywa ich mniej. To nie zastępuje badania gleby, które w Polsce robią okręgowe stacje chemiczno-rolnicze.':'Amounts are nitrogen (N), phosphorus (P₂O₅) and potassium (K₂O) in the harvested crop. They are worked out from tables by the Bavarian farming institute LfL (2024) and the Saxony farming office (garlic), for commercial yields and usual row spacing. A garden often loses less. This does not replace a soil test, which in Poland is done by the regional agrochemical stations.',
 'Kopie automatyczne':'Automatic copies',
 'Kopia i import':'Backup and import',
 'Kopia zapasowa i import':'Backup and import',
@@ -257,6 +281,13 @@ const STATIC={
 const regs=[[['Anglia, środek i północ','UK, Midlands and north England'],4,1,9,15],[['Anglia, południe','UK, south England'],3,20,9,30],[['Szkocja','Scotland'],4,18,9,5],[['Irlandia','Ireland'],4,1,9,20],[['Polska zachodnia','Poland, west'],4,5,9,15],[['Polska centralna','Poland, centre'],4,12,9,8],[['Polska południowa (Kraków, Śląsk, Rzeszów)','Poland, south (Kraków, Silesia, Rzeszów)'],4,8,9,10],[['Góry na południu Polski (Podhale)','Poland, southern mountains (Podhale)'],4,25,8,20],[['Polska północno-wschodnia','Poland, north-east'],4,20,8,28],[['Niemcy','Germany'],4,8,9,15],[['Francja, północ','France, north'],3,20,9,30],[['USA, okolice strefy 5','US, about zone 5'],4,12,9,2],[['USA, okolice strefy 6','US, about zone 6'],4,1,9,15],[['USA, okolice strefy 7','US, about zone 7'],3,10,10,1],[['USA, okolice strefy 8','US, about zone 8'],2,20,10,15],[['Australia, Melbourne','Australia, Melbourne'],8,20,4,25],[['Nowa Zelandia, Christchurch','New Zealand, Christchurch'],9,12,4,1]];
 let F={lm:4,ld:8,fm:9,fd:10,set:false},S={crop:'carrot',mode:'even',row:2},recs=[],month=null,scrubAt=null,ready=false,db=null,cur=null,rowsNow=[],winNow=null;
 
+// Soil: family, appetite (0 legume, 1 light, 2 medium, 3 heavy), then N, P2O5 and K2O in g per square metre leaving with the harvest, then row spacing in cm.
+// Grams = content x typical yield from LfL Bavaria tables 1a, 1c, 1d (Nov 2024); garlic from Saxony table 3. Appetite follows LfL nitrogen need (table 9c) and garden practice.
+const SOIL={carrot:['umb',1,9.1,5.6,29.4,25],beetroot:['chen',2,16.8,6.9,28.8,30],radish:['bras',1,6,2.1,10.2,15],lettuce:['aster',2,9,3.5,18,30],spinach:['chen',2,10,2.9,16.5,25],rocket:['bras',2,7,1.8,9.3,15],chard:['chen',2,5.8,1.6,8.6,40],coriander:['umb',1,4.9,1.2,8.4,20],peas:['leg',0,0,1.8,2.9,60],broad:['leg',0,0,1.9,2.7,50],french:['leg',0,0,1.1,3.6,45],runner:['leg',0,0,2.3,7.5,70],courgette:['cuc',3,10.4,3.9,13,90],cucumber:['cuc',3,12,5.5,19.2,100],tomato:['night',3,18,3,23.4,70],pepper:['night',3,15,3,13,50],sweetcorn:['grass',3,7,3.2,5.2,70],squash:['cuc',3,10,8.2,22,150],potato:['night',3,14,5.6,24,65],onion:['all',2,10.8,4.8,14.4,25],spring:['all',2,13.6,4.1,16.3,15],leek:['all',3,15,4.8,21.6,35],parsnip:['umb',2,10,9.4,24,35],turnip:['bras',2,11.1,6.7,27.3,25],pak:['bras',2,11,3.5,21,30],kohlrabi:['bras',2,12.6,4.6,18.9,30],calabrese:['bras',3,6.8,2.2,6.9,50],cabbage:['bras',3,14,5.1,21.7,45],kale:['bras',3,19.6,6.5,23.6,50],garlic:['all',1,3.6,1.3,2.8,25]};
+// Family names and how many years a bed should rest from the family. Crops the RHS allows anywhere only need to skip one year.
+const FAM={umb:['selerowate','carrot family',3],chen:['burak, szpinak i boćwina','beet family',3],bras:['kapustne','cabbage family',3],aster:['sałaty','lettuce family',1],leg:['strączkowe','legumes',3],cuc:['dyniowate','cucumber family',1],night:['psiankowate','potato family',3],all:['cebulowe','onion family',3],grass:['kukurydza','sweetcorn',1]};
+const fam=id=>FAM[SOIL[id][0]],famName=id=>t(fam(id)[0],fam(id)[1]),EAT=()=>[t('strączkowe','legume'),t('małe potrzeby','light feeder'),t('średnie potrzeby','medium feeder'),t('duże potrzeby','heavy feeder')];
+
 /* growing engine */
 const env=y=>{const L=D(y,F.lm,F.ld);let f=D(y,F.fm,F.fd);if(f<=L)f=D(y+1,F.fm,F.fd);return{L,F:f,M:(L+f)/2}};
 const rate=(e,c,d)=>{const B=9.5,A=11.5-B*Math.cos(Math.PI*(e.F-e.L)/365),T=A+B*Math.cos(2*Math.PI*(d-e.M)/365);return c.flag.includes('warm')?Math.min(1.2,Math.max(.02,(T-8)/8)):Math.min(1.2,Math.max(.03,(T-4)/12))};
@@ -297,10 +328,43 @@ const tl=(rows)=>{if(!rows.length)return'';const lo=Math.min(...rows.map(r=>r.so
  const ms=[];for(let y=yr(a),m=mo(a),d=a;d<b;d=D(y,++m,1))ms.push(d);const step=Math.ceil(ms.length/8),now=today(),gl=ms.slice(1).map(d=>`<s style="left:${P(d)}"></s>`).join('')+(now>a&&now<b?`<s class="now" style="left:${P(now)}" title="${t('Dzisiaj','Today')}"></s>`:'');
  return`<div class="r h"><span></span><div class="t m">${ms.map((d,i)=>i%step?'':`<span style="left:${P(d)}">${MN[mo(d)]}</span>`).join('')}</div></div>`+rows.map(r=>{const tag=r.id?'button':'div';return`<${tag} class="r"${r.id?` data-edit="${esc(r.id)}"`:''}><span><b>${esc(r.label)}</b><small>${esc(r.sub)}</small></span><span class="t" style="--c:${r.color}">${r.out?`<i class="ind" style="${W(r.sow,Math.min(r.out,r.ready))}"></i><i style="${W(Math.min(r.out,r.ready),r.ready)}"></i>`:`<i style="${W(r.sow,r.ready)}"></i>`}<u style="${W(r.ready,r.end)}"></u>${gl}</span></${tag}>`}).join('')+`<p class="soft" style="font-size:14px;margin-top:6px">${t('Zielony to wzrost, paski to rozsada pod osłoną, a kolor warzywa to czas zbioru.','Green is growing, stripes are under cover, and the crop’s own colour is picking time.')}</p>`};
 
+/* soil and rotation */
+const g1=n=>n<10?nf(Math.round(n*10)/10):nf(Math.round(n));
+const bars=(v,unit)=>{const m=Math.max(...v,.1);return`<div class="nut">${[t('Azot','Nitrogen'),t('Fosfor','Phosphorus'),t('Potas','Potassium')].map((n,i)=>`<span>${n}</span><i style="--w:${(v[i]/m*100).toFixed(1)}%"></i><span>${g1(v[i])} ${unit}</span>`).join('')}</div>`};
+const needs=c=>{const s=SOIL[c.id];return`<p>${[t('Strączkowe: azot biorą głównie z powietrza. Po zbiorach zetnij pędy, a korzenie zostaw w ziemi.','Legume: takes most of its nitrogen from the air. After picking, cut the tops and leave the roots in the soil.'),t('Małe potrzeby. Nie dawaj świeżego obornika.','Light feeder. Do not give it fresh manure.'),t('Średnie potrzeby. Wystarcza kompost lub gleba nawożona rok wcześniej.','Medium feeder. Compost, or soil manured the year before, is enough.'),t('Duże potrzeby. Przed sadzeniem wymieszaj z ziemią kompost lub przekompostowany obornik.','Heavy feeder. Mix compost or well-rotted manure into the soil before planting.')][s[1]]}</p>${bars(s[1]?s.slice(2,5):[0,s[3],s[4]],'g/m²')}`};
+const tidy=s=>(s||'').trim().replace(/\s+/g,' '),bkey=s=>plain(tidy(s)),hy=r=>yr(recG(r).ready);
+// The nearest other year in which this bed holds the same family too soon.
+const tooSoon=(id,key,y)=>recs.filter(r=>bkey(r.bed)===key&&SOIL[r.crop][0]===SOIL[id][0]).map(r=>({r,y:hy(r)})).filter(x=>x.y!==y&&Math.abs(x.y-y)<=fam(id)[2]).sort((a,b)=>Math.abs(a.y-y)-Math.abs(b.y-y))[0];
+const soonText=(id,x,y)=>t(`${word(C[id])} (${y}) i ${word(C[x.r.crop]).toLowerCase()} (${x.y}) to ta sama rodzina: ${famName(id)}. Zachowaj co najmniej ${pl(fam(id)[2],'rok','lata','lat')} przerwy, żeby nie nasilać chorób i nie zubażać gleby.`,`${word(C[id])} (${y}) and ${word(C[x.r.crop]).toLowerCase()} (${x.y}) share a family: ${famName(id)}. Leave at least ${en(fam(id)[2],'year')} between them so disease does not build up and the soil is not drained.`);
+const drawRot=()=>{const k=bkey(S.bed),y=rowsNow.length?yr(rowsNow[0].ready):0,x=k&&y&&tooSoon(S.crop,k,y);$('rot').textContent=x?`${tidy(S.bed)}: ${soonText(S.crop,x,y)}`:'';$('rot').hidden=!x};
+let soilY=null;
+const seasonOf=(c,y)=>win(c,c.flag.includes('autumn')?y-1:y);
+// What suits a bed in year y, best group first, judged by what grew there the year before.
+const nextFor=(key,y)=>{const prev=recs.filter(r=>bkey(r.bed)===key&&hy(r)===y-1).map(r=>SOIL[r.crop][1]),m=prev.length?Math.max(...prev):-1,order={'-1':[3,2,0],0:[3,2],1:[0,3],2:[0,1],3:[1,0,2]}[m];
+ const why={'-1':t(`Nie ma zapisu z ${y-1} r. Jeśli dodasz kompost, zacznij od warzyw o dużych potrzebach.`,`Nothing is recorded for ${y-1}. If you add compost, start with heavy feeders.`),0:t('Strączkowe zostawiają trochę azotu, więc to dobre miejsce dla wymagających warzyw.','Legumes leave some nitrogen behind, so this is a good place for hungry crops.'),1:t('Gleba oddała niewiele. Wzbogać ją strączkowymi albo dodaj kompost i posadź coś wymagającego.','The soil gave up little. Enrich it with legumes, or add compost and plant something hungry.'),2:t('Teraz pora na strączkowe albo warzywa o małych potrzebach.','Now it is the turn of legumes or light feeders.'),3:t('Wymagające warzywa zubożyły glebę. Daj jej lżejszy rok i dodaj kompost.','Hungry crops have drained the soil. Give it a lighter year and add compost.')}[m];
+ return{why,groups:order.map(a=>{const ok=crops.filter(c=>{if(SOIL[c.id][1]!==a||tooSoon(c.id,key,y))return false;const w=seasonOf(c,y);return!w.none&&w.e>=today()}),seen=new Set,first=ok.filter(c=>!seen.has(SOIL[c.id][0])&&seen.add(SOIL[c.id][0]));return[a,[...first,...ok.filter(c=>!first.includes(c))].slice(0,4)]}).filter(g=>g[1].length)}};
+const soil=()=>{const n=today(),y0=yr(n);soilY??=n>env(y0).F?y0+1:y0;const Y=soilY;
+ $('s-year').innerHTML=[y0-1,y0,y0+1,y0+2].map(y=>`<option${y===Y?' selected':''}>${y}</option>`).join('');
+ const keepC=$('p-crop').value,keepY=$('p-year').value;$('p-crop').innerHTML=crops.map(c=>`<option value="${c.id}">${c.name}</option>`).join('');if(keepC)$('p-crop').value=keepC;
+ $('p-year').innerHTML=[0,1,2,3,4].map(i=>`<option>${y0-i}</option>`).join('');if(keepY)$('p-year').value=keepY;
+ const beds=new Map,free=new Map;for(const r of recs){const k=bkey(r.bed),y=hy(r);if(!k){if(y===Y)free.set(r.crop,(free.get(r.crop)||0)+1);continue}if(!beds.has(k))beds.set(k,{name:tidy(r.bed),all:[]});beds.get(k).all.push({r,y})}
+ $('beds').innerHTML=[...beds.values()].map(b=>`<option value="${esc(b.name)}">`).join('');
+ $('s-past').querySelector('.go').disabled=!ready;drawRot();
+ $('s-free').innerHTML=free.size?`<h2 style="margin-bottom:6px">${t('Na której grządce?','Which bed?')}</h2><p class="soft">${t(`Te uprawy z ${Y} r. nie mają jeszcze grządki. Wpisz jej nazwę, na przykład „Przy płocie”.`,`These sowings for ${Y} have no bed yet. Give it a name, such as “By the fence”.`)}</p>`+[...free].map(([id,k])=>`<form class="task" data-assign="${id}"><label>${C[id].name}${k>1?` (${k})`:''}<input list="beds" maxlength="60" required autocomplete="off"></label><button style="align-self:end">${t('Przypisz','Assign')}</button></form>`).join(''):'';
+ $('s-beds').innerHTML=[...beds].sort((a,b)=>a[1].name.localeCompare(b[1].name,lang,{numeric:true})).map(([k,b])=>{
+  const inY=b.all.filter(x=>x.y===Y),T=inY.length?Y+1:Y,years=[...new Set(b.all.map(x=>x.y))].filter(y=>y<=Y&&y>=Y-4).sort((p,q)=>q-p),eat=EAT();
+  const chips=y=>{const m=new Map;for(const x of b.all)if(x.y===y)m.set(x.r.crop,[...(m.get(x.r.crop)||[]),x.r]);return[...m].map(([id,rs])=>rs.map((r,i)=>i?'':`<button data-edit="${esc(r.id)}">${word(C[id])}${rs.length>1?` × ${rs.length}`:''}<br><small>${eat[SOIL[id][1]]}</small></button>`).join('')).join('')};
+  const v=[0,0,0];let leg=false;for(const{r}of inY){const s=SOIL[r.crop],m2=r.row*s[5]/100;if(!s[1])leg=true;for(let i=0;i<3;i++)v[i]+=s[2+i]*m2}
+  const seen=new Set,bad=inY.map(({r})=>{if(seen.has(r.crop))return;seen.add(r.crop);const x=tooSoon(r.crop,k,Y);return x&&soonText(r.crop,x,Y)}).filter(Boolean),nx=nextFor(k,T);
+  return`<article class="plot"><header><h2>${esc(b.name)}</h2>${years.map(y=>`<div class="y"><b>${y}</b><div class="bar">${chips(y)}</div></div>`).join('')||`<p>${t('Nic w tym okresie.','Nothing in this period.')}</p>`}</header><div class="facts">${bad.length?`<div style="flex-basis:100%">${bad.map(m=>`<p class="warn">${esc(m)}</p>`).join('')}</div>`:''}${inY.length?`<div><h3>${t('Ubywa z ziemi w','Leaves the soil in')} ${Y}</h3>${bars(v,'g')}${leg?`<p class="soft" style="font-size:14px;margin-top:8px">${t('Bez azotu ze strączkowych, bo większość biorą z powietrza.','Leaves out nitrogen in legumes, since most comes from the air.')}</p>`:''}</div>`:''}${T<y0?'':`<div><h3>${t('Co tu posadzić w','What to grow here in')} ${T}</h3><p>${nx.why}</p>${nx.groups.map(([a,l])=>`<p class="soft">${eat[a][0].toUpperCase()+eat[a].slice(1)}</p><div class="bar">${l.map(c=>`<button data-plan="${c.id}" data-d="${Math.max(n,seasonOf(c,T).s)}" data-bed="${esc(b.name)}">${word(c)}</button>`).join('')}</div>`).join('')||`<p>${t('Żadne warzywo z listy nie pasuje już do tego sezonu. Wybierz następny.','Nothing on the list fits this season any more. Choose the next one.')}</p>`}</div>`}</div></article>`}).join('')||(ready&&!free.size?`<div class="empty"><h2>${t('Nie masz jeszcze grządek','No beds yet')}</h2><p>${t('Podaj grządkę podczas planowania siewów albo dodaj poniżej, co rosło w poprzednich latach.','Name a bed when you plan sowings, or add below what grew in past years.')}</p><button class="go" data-go="stagger">${t('Zaplanuj siewy','Plan sowings')}</button></div>`:'')};
+$('s-year').onchange=e=>{soilY=+e.target.value;soil()};
+$('s-free').onsubmit=async e=>{e.preventDefault();const f=e.target,id=f.dataset.assign,bed=tidy(f.querySelector('input').value),old=recs.filter(r=>r.crop===id&&!bkey(r.bed)&&hy(r)===soilY);if(!bed)return;f.querySelector('button').disabled=true;const done=[];for(const r of old){if(await save({...r,bed}))done.push(r);else break}soil();if(done.length)toast(t(`Przypisano do grządki ${bed}`,`Assigned to ${bed}`),async()=>{for(const r of done)await save(r)})};
+$('s-past').onsubmit=async e=>{e.preventDefault();const c=C[$('p-crop').value],y=+$('p-year').value,bed=tidy($('p-bed').value);if(!bed||!ready)return;const w=seasonOf(c,y),r={id:uid(),crop:c.id,sow:w.none?D(y,4,1):w.s,row:2,status:'done',variety:'',bed,note:''};if(hy(r)!==y)r.ready=D(y,8,1);if(await save(r))toast(t(`Dodano do historii: ${word(c)}, ${y}`,`Added to history: ${word(c)}, ${y}`),()=>del(r.id))};
+
 /* stagger view */
 const pickCrop=(id,first)=>{const c=C[id],w=winAt(c,first??today());S.crop=id;S.gap=c.gap||21;S.first=w?Math.max(w.s,first??today()):today();
  S.n=c.flag.includes('once')?1:w?Math.min(6,make(c,w,S.first,20,S.gap,S.mode).length):1;scrubAt=null};
-const fields=()=>{$('crop').value=S.crop;$('first').value=iso(S.first);$('n').value=S.n;$('gap').value=S.gap;$('mode').value=S.mode;$('row').value=S.row};
+const fields=()=>{$('crop').value=S.crop;$('first').value=iso(S.first);$('n').value=S.n;$('gap').value=S.gap;$('mode').value=S.mode;$('row').value=S.row;$('where').value=S.bed||''};
 const word=(c)=>c.name.split(',')[0];
 const stagger=()=>{const c=C[S.crop],w=winNow=near(c,S.first);rowsNow=w?make(c,w,S.first,S.n,S.gap,S.mode):[];
  let msg='';
@@ -309,7 +373,7 @@ const stagger=()=>{const c=C[S.crop],w=winNow=near(c,S.first);rowsNow=w?make(c,w
  else if(rowsNow.length<S.n)msg=t(`Liczba terminów, które się mieszczą: ${rowsNow.length} z ${S.n}. Ostatnia sensowna data to ${lg(w.e)}.`,`Only ${rowsNow.length} of ${S.n} sowings fit. The last useful date is ${lg(w.e)}.`);
  else if(c.flag.includes('once')&&S.n>1)msg=`${word(c)}: ${t('rozkładanie na kilka terminów rzadko się opłaca. Zwykle wystarczy jeden.','staggering rarely pays off. One sowing is usually enough.')}`;
  if(rowsNow.length&&c.flag.includes('heat')){const m=env(w.y).M,h=rowsNow.filter(g=>g.sow>m-55&&g.sow<m+10);if(h.length)msg+=(msg?' ':'')+t(`${h.length>1?`Siewy od ${sh(h[0].sow)} do ${sh(h[h.length-1].sow)} wypadają`:`Siew ${sh(h[0].sow)} wypada`} w najdłuższe i najgorętsze dni, więc rośliny mogą wybić w kwiat. Wybierz cień lub odporną odmianę.`,`${h.length>1?`Sowings from ${sh(h[0].sow)} to ${sh(h[h.length-1].sow)} fall`:`The sowing on ${sh(h[0].sow)} falls`} in the hottest, longest days and may bolt. Choose shade or a bolt-resistant variety.`)}
- $('warn').textContent=msg;$('warn').hidden=!msg;
+ $('warn').textContent=msg;$('warn').hidden=!msg;drawRot();
  const A=rowsNow[0],Z=rowsNow[rowsNow.length-1];
  $('head').textContent=A?`${word(c)} ${t('od','from')} ${sh(A.ready)} ${t('do','to')} ${sh(Math.max(...rowsNow.map(g=>g.end)))}`:`${word(c)}: ${t('żaden termin nie pasuje','no date fits')}`;
  const holes=rowsNow.slice(1).map((g,i)=>[Math.max(...rowsNow.slice(0,i+1).map(x=>x.end)),g.ready]).filter(x=>x[1]-x[0]>1);
@@ -318,7 +382,7 @@ const stagger=()=>{const c=C[S.crop],w=winNow=near(c,S.first);rowsNow=w?make(c,w
  if(A){$('scrub').min=A.sow;$('scrub').max=Math.max(...rowsNow.map(g=>g.end));$('scrub').value=scrubAt??A.ready}bed();
  $('prev').innerHTML=tl(rowsNow.map((g,i)=>({...g,color:c.color,label:(sad(c)?t('Sadzenie ','Plant '):t('Siew ','Sow '))+sh(g.sow),sub:(g.out?t('Wysadzenie ','Plant out ')+sh(g.out)+t(', zbiór ',', ready '):t('Zbiór ','Ready '))+sh(g.ready)})));
  const per=Math.max(1,Math.round(S.row*100/c.cm));
- $('facts').innerHTML=`<div><h3>${sad(c)?t('Kiedy sadzić','When to plant'):t('Kiedy siać','When to sow')}</h3><p>${w?`${t('Od ','')}${lg(w.s)} ${t('do','to')} ${lg(w.e)}`:t('Brak odpowiedniego okresu','No window')}${c.how==='i'?t(`. Siej do doniczek pod osłoną, a rozsadę wysadź po około ${c.ind} tyg.`,`. Start in pots under cover, plant out about ${c.ind} weeks later.`):t(', od razu do gruntu.',', straight into the ground.')}</p></div><div><h3>${t('Jeden termin','Each sowing')}</h3><p>${t(`Głębokość ${nf(c.depth)} cm, co ${c.cm} cm w rzędzie. Rząd ${nf(S.row)} m to około ${pl(per,'roślina','rośliny','roślin')}, razem ${per*rowsNow.length}.`,`${nf(c.depth)} cm deep, ${c.cm} cm between plants. A ${nf(S.row)} m row holds about ${en(per,'plant')}, so ${per*rowsNow.length} in total.`)}</p></div><div><h3>${t('Po czym poznać, że gotowe','Ready when')}</h3><p>${c.sign}</p></div><div><h3>${t('Wskazówka','Growing tip')}</h3><p>${c.tip}</p></div>`;
+ $('facts').innerHTML=`<div><h3>${sad(c)?t('Kiedy sadzić','When to plant'):t('Kiedy siać','When to sow')}</h3><p>${w?`${t('Od ','')}${lg(w.s)} ${t('do','to')} ${lg(w.e)}`:t('Brak odpowiedniego okresu','No window')}${c.how==='i'?t(`. Siej do doniczek pod osłoną, a rozsadę wysadź po około ${c.ind} tyg.`,`. Start in pots under cover, plant out about ${c.ind} weeks later.`):t(', od razu do gruntu.',', straight into the ground.')}</p></div><div><h3>${t('Jeden termin','Each sowing')}</h3><p>${t(`Głębokość ${nf(c.depth)} cm, co ${c.cm} cm w rzędzie. Rząd ${nf(S.row)} m to około ${pl(per,'roślina','rośliny','roślin')}, razem ${per*rowsNow.length}.`,`${nf(c.depth)} cm deep, ${c.cm} cm between plants. A ${nf(S.row)} m row holds about ${en(per,'plant')}, so ${per*rowsNow.length} in total.`)}</p></div><div><h3>${t('Po czym poznać, że gotowe','Ready when')}</h3><p>${c.sign}</p></div><div><h3>${t('Wskazówka','Growing tip')}</h3><p>${c.tip}</p></div><div><h3>${t('Co bierze z gleby','What it takes from the soil')}</h3>${needs(c)}</div>`;
  btns()};
 const btns=()=>{const n=rowsNow.length;$('add').disabled=!ready||!n;$('add').textContent=n?t('Dodaj do ogrodu: ','Add to my garden: ')+runs(n,C[S.crop]):t('Nie ma czego dodać','Nothing to add');$('store').textContent=ready?(db?'':t('Zapis tylko w tej przeglądarce.','Saved in this browser only.')):t('Otwieram zapisany ogród…','Opening your saved garden…')};
 
@@ -328,12 +392,13 @@ const place=r=>[nf(r.row)+' m',r.bed].filter(Boolean).join(', ');
 const todo=()=>{const a=[];for(const r of recs){const g=recG(r),c=C[r.crop];if(r.status==='planned')a.push({d:r.sow,r,v:sad(c)?t('Posadź','Plant'):t('Wysiej','Sow'),b:sad(c)?t('Posadzone','Planted'):t('Wysiane','Sown'),s:'sown'});else if(r.status==='sown'&&c.how==='i')a.push({d:g.out,r,v:t('Wysadź rozsadę','Plant out'),b:t('Wysadzone','Planted out'),s:'out'});else if(r.status!=='done')a.push({d:g.ready,r,v:t('Zacznij zbierać','Start picking'),b:t('Zebrane','All picked'),s:'done',x:g.end})}return a.sort((x,y)=>x.d-y.d)};
 const rel=(d,x)=>{const n=d-today();return n===0?t('Dzisiaj','Today'):n===1?t('Jutro','Tomorrow'):n>1?(n<21?t(`Za ${n} dni, `,`In ${n} days, `):'')+lg(d):x&&today()<=x?t(`Gotowe od ${lg(d)}, najlepsze do ${lg(x)}`,`Ready since ${lg(d)}, best before ${lg(x)}`):t(`Termin minął ${lg(d)}`,`Was due ${lg(d)}`)};
 const garden=()=>{$('gstate').textContent=!ready?t('Otwieram zapisany ogród…','Opening your saved garden…'):db?'':t('Zapis tylko w tej przeglądarce, więc inne urządzenia go nie zobaczą.','Saved in this browser only, so other devices will not see it.');$('gstate').hidden=!$('gstate').textContent;
- $('ics').hidden=!recs.length||!dl;$('bk').disabled=!ready;drawGuard();auto();
+ $('ics').hidden=!recs.length||!dl;$('bk').disabled=!ready;drawGuard();auto();soil();
  if(!recs.length){$('tasks').innerHTML=ready?`<div class="empty"><h2>${t('Nic tu jeszcze nie ma','Nothing planned yet')}</h2><p>${t('Zaplanuj kilka siewów i dodaj je tutaj. Powstanie lista tego, co siać, wysadzać i zbierać, a daty zbiorów zmienią się, gdy posiejesz wcześniej lub później.','Plan a run of sowings and add it here. You will get a list of what to sow, plant out and pick, with harvest dates that update when you sow early or late.')}</p><button class="go" data-go="stagger">${t('Zaplanuj marchew','Plan carrots')}</button></div>`:'';$('line').innerHTML='';return}
  const all=todo(),soon=all.filter(x=>x.d<=today()+14),show=soon.length?soon:all.slice(0,4);
  $('tasks').innerHTML=`<h2 style="margin-bottom:12px">${soon.length?t('Do zrobienia w ciągu dwóch tygodni','Do in the next two weeks'):all.length?t('Najbliższe prace','Coming up next'):t('Wszystko zebrane','Everything is picked')}</h2>`+show.map(x=>`<div class="task"><div><b>${x.v}: ${esc(low(x.r))}</b><br><span class="${x.d<today()&&x.s!=='done'?'warn':'soft'}">${rel(x.d,x.x)}</span> <span class="soft">· ${esc(place(x.r))}</span></div><button data-id="${esc(x.r.id)}" data-s="${x.s}">${x.b}</button></div>`).join('');
  const lab={planned:t('Plan','Planned'),sown:t('W uprawie od','Sown'),out:t('Wysadzone, siew','Planted out, sown'),done:t('Zakończone, start','Finished, sown')};
- $('line').innerHTML=`<h2 style="margin-bottom:6px">${t('Wszystkie uprawy','All sowings')}</h2><p class="soft">${t('Wybierz uprawę, żeby ją zmienić.','Select one to edit it.')}</p>`+tl(recs.slice().sort((a,b)=>(a.status==='done')-(b.status==='done')||a.sow-b.sow).map(r=>{const g=recG(r);return{...g,id:r.id,color:C[r.crop].color,label:nm(r),sub:`${lab[r.status]} ${sh(r.sow)}, ${t('zbiór','ready')} ${sh(g.ready)}`}}))};
+ const old=recs.filter(r=>r.status==='done'&&hy(r)<yr(today())),live=recs.filter(r=>!old.includes(r));
+ $('line').innerHTML=(live.length?`<h2 style="margin-bottom:6px">${t('Wszystkie uprawy','All sowings')}</h2><p class="soft">${t('Wybierz uprawę, żeby ją zmienić.','Select one to edit it.')}</p>`:'')+tl(live.sort((a,b)=>(a.status==='done')-(b.status==='done')||a.sow-b.sow).map(r=>{const g=recG(r);return{...g,id:r.id,color:C[r.crop].color,label:nm(r),sub:`${lab[r.status]} ${sh(r.sow)}, ${t('zbiór','ready')} ${sh(g.ready)}`}}))+(old.length?`<details><summary>${t('Poprzednie lata','Past years')} (${old.length})</summary><div class="bar">${old.sort((a,b)=>b.sow-a.sow).map(r=>`<button data-edit="${esc(r.id)}">${hy(r)}: ${esc(nm(r))}${r.bed?`, ${esc(r.bed)}`:''}</button>`).join('')}</div></details>`:'')};
 
 /* month view */
 const calendar=()=>{const n=today(),y0=yr(n),m0=mo(n),at=m=>{const y=m<m0?y0+1:y0;return[Math.max(n,D(y,m,1)),D(y,m+1,0)]},hit=m=>{const[a,b]=at(m);return crops.map(c=>{const w=winAt(c,a);if(!w||w.s>b)return;const s=Math.max(w.s,a);return{c,w,g:grow(c,env(w.y),w.y,s)}}).filter(Boolean).sort((p,q)=>p.w.e-q.w.e)};
@@ -370,7 +435,7 @@ const connect=async()=>{const cl=window.claude;if(!cl?.use){dl={save:async({file
  db.doc('garden/frost').onSnapshot(s=>{if(!s.metadata?.fromCache)frostIn=true;if(s.exists&&okF(s.data()))setF({...s.data()});else auto()},()=>{})};
 
 /* events */
-const view=v=>{if(!$('v-'+v))v='stagger';cur=v;for(const x of['stagger','garden','calendar']){$('v-'+x).hidden=x!==v;const a=document.querySelector(`nav a[href="#${x}"]`);x===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')}};
+const view=v=>{if(!$('v-'+v))v='stagger';cur=v;for(const x of['stagger','garden','calendar','soil']){$('v-'+x).hidden=x!==v;const a=document.querySelector(`nav a[href="#${x}"]`);x===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')}};
 const render=()=>{stagger();garden();calendar()};
 const go=v=>{location.hash=v;view(v);scrollTo(0,0)};
 addEventListener('hashchange',()=>view(location.hash.slice(1)));
@@ -379,14 +444,15 @@ $('crop').onchange=e=>{touched=true;pickCrop(e.target.value);fields();stagger()}
 const num=(id,k,lo,hi,int)=>$(id).oninput=e=>{const v=int?parseInt(e.target.value):parseFloat(e.target.value);if(!(v>=lo&&v<=hi))return;touched=true;S[k]=v;scrubAt=null;stagger()};
 num('n','n',1,20,1);num('gap','gap',1,90,1);num('row','row',.1,500);
 $('first').onchange=e=>{const d=un(e.target.value);if(d===null||yr(d)<2000||yr(d)>2100)return;touched=true;S.first=d;scrubAt=null;stagger()};
+$('where').oninput=e=>{touched=true;S.bed=e.target.value;drawRot()};
 $('mode').onchange=e=>{touched=true;S.mode=e.target.value;stagger()};
 $('scrub').oninput=e=>{scrubAt=+e.target.value;bed()};
 $('fill').onclick=()=>{if(!winNow)return;touched=true;if(S.first<winNow.s||S.first>winNow.e)S.first=winNow.s;S.n=Math.max(1,make(C[S.crop],winNow,S.first,20,S.gap,S.mode).length);fields();stagger()};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
-$('add').onclick=async()=>{const a=rowsNow.map(g=>({id:uid(),crop:S.crop,sow:g.sow,row:S.row,status:'planned',variety:'',bed:'',note:''}));$('add').disabled=true;const ok=[];for(const r of a){if(await save(r))ok.push(r);else break}btns();if(!ok.length)return;if(ok.length===a.length)go('garden');toast(t(`Dodano do ogrodu: ${ok.length} z ${a.length}`,`Added to your garden: ${ok.length} of ${a.length}`),async()=>{for(const r of ok)await del(r.id)})};
+$('add').onclick=async()=>{const a=rowsNow.map(g=>({id:uid(),crop:S.crop,sow:g.sow,row:S.row,status:'planned',variety:'',bed:tidy(S.bed),note:''}));$('add').disabled=true;const ok=[];for(const r of a){if(await save(r))ok.push(r);else break}btns();if(!ok.length)return;if(ok.length===a.length)go('garden');toast(t(`Dodano do ogrodu: ${ok.length} z ${a.length}`,`Added to your garden: ${ok.length} of ${a.length}`),async()=>{for(const r of ok)await del(r.id)})};
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const s=b.dataset;
  if(s.m){month=+s.m;$('q').value='';calendar()}
- else if(s.plan){touched=true;pickCrop(s.plan,+s.d);fields();stagger();go('stagger')}
+ else if(s.plan){touched=true;if(s.bed!==undefined)S.bed=s.bed;pickCrop(s.plan,+s.d);fields();stagger();go('stagger')}
  else if(s.go)go(s.go);
  else if(s.edit)open(s.edit);
  else if(s.id){const r=recs.find(x=>x.id===s.id);if(!r)return;const n={...r,status:s.s};if(s.s==='sown'){n.sow=today()}if(s.s==='out')n.outOn=today();b.disabled=true;save(n).then(k=>{b.disabled=false;if(k)toast(s.s==='done'?t('Oznaczono jako zakończone','Marked as finished'):t(`Zapisano z dzisiejszą datą. Zbiór około ${lg(recG(n).ready)}.`,`Recorded for today. Ready about ${lg(recG(n).ready)}.`),()=>save(r))})}});
