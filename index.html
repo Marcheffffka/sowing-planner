@@ -5,9 +5,10 @@
 <meta name="claude:search" content="Planer warzywnika po polsku i angielsku, z przełącznikiem języka. Wybierz warzywo, na przykład marchew, sprawdź, kiedy je siać i kiedy będzie gotowe oraz jak rozłożyć siewy, żeby zbiory następowały po sobie. Prowadź dziennik siewów, wysadzania i zbiorów. Pokazuje rysunek grządki z suwakiem daty na pomarańczowym tle. Pokazuje, ile azotu, fosforu i potasu warzywa biorą z gleby, i podpowiada zmianowanie na grządkach. Inaczej: kalendarz siewu, kalkulator siewów sukcesywnych, dziennik działki. Vegetable sowing planner in Polish and English.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#17100c);--ink:light-dark(#2a170c,#f7ebe0);--soft:light-dark(#6b5140,#c9b2a1);--line:light-dark(#e6dbd2,#46342a);--panel:light-dark(#f8f1ea,#241914);--sky:light-dark(#ff8b2e,#7d3508);--soil:light-dark(#4a2a18,#2c180d);--grow:light-dark(#86bd68,#4d7d38);--leaf:light-dark(#2f7a2c,#8fce74);--btn:light-dark(#22601f,#8fce74);--btnink:light-dark(#fff,#14210e);--bad:light-dark(#a32414,#ff9c87)}
+:root{color-scheme:light dark;--bg:light-dark(#ede2d0,#1c1511);--ink:light-dark(#35241a,#eadccd);--soft:light-dark(#614a3a,#c4ae9d);--line:light-dark(#cbb99f,#4a382d);--panel:light-dark(#e3d5be,#291e18);--sky:light-dark(#e6a067,#74360f);--soil:light-dark(#563726,#2f1c11);--grow:light-dark(#86bd68,#4d7d38);--leaf:light-dark(#2f7a2c,#8fce74);--btn:light-dark(#22601f,#8fce74);--btnink:light-dark(#f5eddf,#14210e);--bad:light-dark(#94220f,#f5a08c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+::file-selector-button{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:2px 10px;margin-right:10px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Gabarito,Figtree,sans-serif;line-height:1.08;margin:0}
 h1{font-size:clamp(32px,5vw,46px);text-wrap:balance}h2{font-size:30px}h3{font-size:20px}
@@ -40,7 +41,7 @@ input[type=range]{padding:0;background:none;border:0;accent-color:#ff8b2e}
 .r{display:grid;grid-template-columns:200px minmax(0,1fr);gap:12px;align-items:center;text-align:left;width:100%;background:none;border:0;padding:3px 0;font-weight:400;border-radius:6px}
 .r b{display:block;line-height:1.25}.r small{font-size:14px;color:var(--soft)}
 .t{position:relative;height:34px;background:var(--panel);border-radius:6px;overflow:hidden}
-.t i,.t u,.t s{position:absolute;top:0;bottom:0}.t i{background:var(--grow)}.t u{background:var(--c)}.t s{border-left:1px solid var(--line)}.t s.now{border-left:2px solid var(--ink)}
+.t i,.t u,.t s{position:absolute;top:0;bottom:0}.t i{background:var(--grow)}.t u{background:var(--c);box-shadow:inset 0 0 0 1px #0003}.t s{border-left:1px solid var(--line)}.t s.now{border-left:2px solid var(--ink)}
 .t i.ind{background:repeating-linear-gradient(135deg,var(--grow) 0 5px,transparent 5px 9px)}
 .m{height:22px;background:none;font-size:13px;color:var(--soft)}.m span{position:absolute;padding-left:3px;white-space:nowrap}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;background:var(--panel);padding:20px;border-radius:14px}
@@ -52,7 +53,7 @@ input[type=range]{padding:0;background:none;border:0;accent-color:#ff8b2e}
 dialog{border:0;border-radius:16px;background:var(--bg);color:var(--ink);padding:22px;width:min(540px,calc(100vw - 24px))}dialog::backdrop{background:#0009}
 dialog form{display:grid;gap:14px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}
 #bd{max-height:calc(100dvh - 24px);overflow-y:auto}#bd>*{margin-bottom:14px}#bd textarea{width:100%;min-height:80px;font-size:16px;font-weight:400}#b-auto{max-height:190px;overflow-y:auto}#b-auto .task{padding:6px 0}#b-auto .task b{font-size:16px}#guard p{flex:1 1 300px}#guard{background:var(--panel);padding:14px;border-radius:14px}#guard[hidden]{display:none}#bd hr{border:0;border-top:1px solid var(--line)}
-.nut{display:grid;grid-template-columns:auto minmax(40px,1fr) auto;gap:4px 10px;align-items:center;font-size:14px;margin-top:8px;font-variant-numeric:tabular-nums}.nut i{height:10px;border-radius:0 4px 4px 0;background:light-dark(#c25708,#ff8b2e);width:var(--w)}
+.nut{display:grid;grid-template-columns:auto minmax(40px,1fr) auto;gap:4px 10px;align-items:center;font-size:14px;margin-top:8px;font-variant-numeric:tabular-nums}.nut i{height:10px;border-radius:0 4px 4px 0;background:light-dark(#b5571a,#e58a45);width:var(--w)}
 .plot{border-radius:14px;overflow:hidden;background:var(--panel)}.plot header{background:var(--soil);color:#fff3e6;padding:16px 20px;display:grid;gap:8px}.plot header .y{display:grid;grid-template-columns:48px minmax(0,1fr);gap:8px;align-items:center}.plot header button{background:none;color:inherit;border-color:#fff5;min-height:44px;padding:4px 12px;text-align:left;font-weight:600}.plot header small{font-weight:400;font-size:14px}.plot .facts{background:none;display:flex;flex-wrap:wrap}.plot .facts>div{flex:1 1 240px}.plot .facts>div:last-child{flex:2 1 300px}.plot .facts .bar{margin-top:6px}.plot .facts .bar+p{margin-top:12px}.plot .facts p+p{margin-top:8px}
 details summary{cursor:pointer;padding:10px 0;font-weight:600}
 #toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:12px;display:flex;gap:12px;align-items:center;width:max-content;max-width:calc(100vw - 24px);z-index:5}#toast[hidden]{display:none}#toast button{flex:none;color:var(--ink)}
