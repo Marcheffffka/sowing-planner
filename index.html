@@ -364,7 +364,7 @@ $('s-past').onsubmit=async e=>{e.preventDefault();const c=C[$('p-crop').value],y
 
 /* stagger view */
 const pickCrop=(id,first)=>{const c=C[id],w=winAt(c,first??today());S.crop=id;S.gap=c.gap||21;S.first=w?Math.max(w.s,first??today()):today();
- S.n=c.flag.includes('once')?1:w?Math.min(6,make(c,w,S.first,20,S.gap,S.mode).length):1;scrubAt=null};
+ S.n=1;scrubAt=null};
 const fields=()=>{$('crop').value=S.crop;$('first').value=iso(S.first);$('n').value=S.n;$('gap').value=S.gap;$('mode').value=S.mode;$('row').value=S.row;$('where').value=S.bed||''};
 const word=(c)=>c.name.split(',')[0];
 const stagger=()=>{const c=C[S.crop],w=winNow=near(c,S.first);rowsNow=w?make(c,w,S.first,S.n,S.gap,S.mode):[];
