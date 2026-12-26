@@ -5,7 +5,7 @@
 <meta name="claude:search" content="Planer warzywnika po polsku i angielsku, z przełącznikiem języka. Wybierz warzywo, na przykład marchew, sprawdź, kiedy je siać i kiedy będzie gotowe oraz jak rozłożyć siewy, żeby zbiory następowały po sobie. Prowadź dziennik siewów, wysadzania i zbiorów. Pokazuje rysunek grządki z suwakiem daty na pomarańczowym tle. Pokazuje, ile azotu, fosforu i potasu warzywa biorą z gleby, i podpowiada zmianowanie na grządkach. Inaczej: kalendarz siewu, kalkulator siewów sukcesywnych, dziennik działki. Vegetable sowing planner in Polish and English.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ede2d0,#1c1511);--ink:light-dark(#35241a,#eadccd);--soft:light-dark(#614a3a,#c4ae9d);--line:light-dark(#cbb99f,#4a382d);--panel:light-dark(#e3d5be,#291e18);--sky:light-dark(#e6a067,#74360f);--soil:light-dark(#563726,#2f1c11);--grow:light-dark(#86bd68,#4d7d38);--leaf:light-dark(#2f7a2c,#8fce74);--btn:light-dark(#22601f,#8fce74);--btnink:light-dark(#f5eddf,#14210e);--bad:light-dark(#94220f,#f5a08c)}
+:root{color-scheme:light dark;--bg:light-dark(#ede2d0,#1c1511);--ink:light-dark(#35241a,#eadccd);--soft:light-dark(#614a3a,#c4ae9d);--line:light-dark(#cbb99f,#4a382d);--panel:light-dark(#e3d5be,#291e18);--sky:light-dark(#e6a067,#74360f);--soil:light-dark(#563726,#2f1c11);--grow:light-dark(#86bd68,#4d7d38);--leaf:light-dark(#2f7a2c,#8fce74);--btn:light-dark(#22601f,#8fce74);--btnink:light-dark(#f5eddf,#14210e);--bad:light-dark(#94220f,#f5a08c);--grass:light-dark(#b3c394,#2d3825);--grid:light-dark(#9db07c,#3c4a32);--path:light-dark(#d9c6a0,#57493a);--pick:light-dark(#b8460c,#ffa04d)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 ::file-selector-button{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:2px 10px;margin-right:10px}
@@ -62,12 +62,17 @@ dialog form{display:grid;gap:14px}.two{display:grid;grid-template-columns:1fr 1f
 .yr button:hover{background:#fff2}.yr :focus-visible{outline:3px solid #fff3e6;outline-offset:-4px}
 .yr svg{display:block;margin:auto;width:158px;height:168px}.yr b,.yr span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.yr b{font-size:17px}
 .ic{flex:none;border-radius:8px;background:linear-gradient(var(--sky) 56.25%,var(--soil) 0)}.wi{display:flex;gap:10px;align-items:center}
+.mg{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}.ml{display:grid;gap:12px}#m-box{overflow:auto;max-height:84vh}#m-svg{display:block;margin:auto;user-select:none;-webkit-user-select:none;font-family:Figtree,system-ui,sans-serif}#m-svg [data-item]{cursor:move;outline:none}#m-svg [data-item]:focus-visible>rect:first-child{stroke:var(--pick)}.drag,.drag *{cursor:grabbing!important;user-select:none;-webkit-user-select:none}
+#m-add{flex:0 1 220px;width:120px}#m-side,.sec{display:grid;gap:12px}#m-side{gap:22px}.sec+.sec{border-top:1px solid var(--line);padding-top:18px}.sec h2{overflow-wrap:anywhere}.use{height:10px;border-radius:5px;background:var(--panel);overflow:hidden}.use i{display:block;height:100%;background:var(--grow)}
+.mc{display:grid;gap:8px;padding:10px 0;border-top:1px solid var(--line)}.mc .bar button{min-width:44px}
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;grid-auto-rows:max-content;max-height:430px;overflow-y:auto;padding:3px}.pal button{display:grid;justify-items:center;gap:4px;padding:8px 4px;font-size:13px;line-height:1.2;align-content:start}.pal svg{pointer-events:none}
+@media(max-width:900px){.mg{grid-template-columns:minmax(0,1fr)}}
 details summary{cursor:pointer;padding:10px 0;font-weight:600}
 #toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:12px;display:flex;gap:12px;align-items:center;width:max-content;max-width:calc(100vw - 24px);z-index:5}#toast[hidden]{display:none}#toast button{flex:none;color:var(--ink)}
-@media(max-width:600px){nav{gap:0}nav a{padding:10px 8px;font-size:15px;white-space:nowrap}.r{grid-template-columns:minmax(0,1fr);gap:2px;padding-block:5px}.r.h>span{display:none}.r b{display:inline;margin-right:8px}.t{height:26px}.form{grid-template-columns:1fr 1fr}.form .wide{grid-column:1/-1}}
+@media(max-width:600px){nav{gap:0}nav a{padding:10px 6px;font-size:14.5px;white-space:nowrap}.r{grid-template-columns:minmax(0,1fr);gap:2px;padding-block:5px}.r.h>span{display:none}.r b{display:inline;margin-right:8px}.t{height:26px}.form{grid-template-columns:1fr 1fr}.form .wide{grid-column:1/-1}}
 </style></head><body>
 <header><div class="in bar top">
-<nav aria-label="Widoki"><a href="#stagger">Plan</a><a href="#garden">Mój ogród</a><a href="#calendar">Co siać</a><a href="#soil">Gleba</a></nav>
+<nav aria-label="Widoki"><a href="#stagger">Plan</a><a href="#map">Mapa</a><a href="#garden">Mój ogród</a><a href="#calendar">Co siać</a><a href="#soil">Gleba</a></nav>
 <div class="bar"><button id="frost"></button><select id="lang" aria-label="Język / Language"><option value="pl" lang="pl">Polski</option><option value="en" lang="en">English</option></select></div></div></header>
 <main>
 <section id="v-stagger">
@@ -96,6 +101,14 @@ details summary{cursor:pointer;padding:10px 0;font-weight:600}
  <p class="soft" id="gstate"></p><div class="bar" id="guard" hidden></div>
  <div id="yard" hidden><h2 id="g-when"></h2><label class="gs"><span id="g-hint"></span><input type="range" id="g-scrub"></label><div id="g-beds"></div></div>
  <div id="tasks"></div><div id="line" class="tl"></div>
+</div></section>
+<section id="v-map" hidden><div class="in body">
+ <div class="bar" style="justify-content:space-between"><h1>Mapa ogrodu</h1><label>Sezon mapy<select id="m-year"></select></label></div>
+ <p>Ustaw grządki tak, jak leżą w ogrodzie, i przeciągnij na nie warzywa. Złap róg grządki, żeby zmienić jej rozmiar.</p>
+ <div class="mg"><div class="ml"><div class="bar"><button class="go" id="m-bed">Dodaj grządkę</button><select id="m-add" aria-label="Dodaj element ogrodu"></select><button id="m-out" aria-label="Pomniejsz mapę">−</button><button id="m-in" aria-label="Powiększ mapę">+</button></div>
+  <label class="gs"><span id="m-when"></span><input type="range" id="m-day"></label>
+  <div id="m-box"><svg id="m-svg" role="group" aria-label="Mapa ogrodu"></svg></div><p class="soft" style="font-size:14px">Liczby przy krawędziach to metry. Mapa pokazuje to, co rośnie w wybranym dniu, w rzędach wzdłuż dłuższego boku grządki.</p></div>
+  <div id="m-side"></div></div>
 </div></section>
 <section id="v-calendar" hidden><div class="in body">
  <h1 id="mhead"></h1><div class="months" id="months"></div>
@@ -246,7 +259,9 @@ const STATIC={
 'Zamknij':'Close',
 'Widoki':'Views',
 'Plan':'Stagger',
-'Mój ogród':'My garden',
+'Mój ogród':'My garden','Mapa':'Map','Mapa ogrodu':'Garden map','Sezon mapy':'Season','Dodaj grządkę':'Add a bed','Dodaj element ogrodu':'Add a garden feature','Pomniejsz mapę':'Zoom out','Powiększ mapę':'Zoom in',
+'Ustaw grządki tak, jak leżą w ogrodzie, i przeciągnij na nie warzywa. Złap róg grządki, żeby zmienić jej rozmiar.':'Lay out the beds as they are in your garden and drag crops onto them. Pull the corner of a bed to resize it.',
+'Liczby przy krawędziach to metry. Mapa pokazuje to, co rośnie w wybranym dniu, w rzędach wzdłuż dłuższego boku grządki.':'The numbers along the edges are metres. The map shows what is growing on the chosen day, in rows along the longer side of each bed.',
 'Co siać':'What to sow',
 'Warzywo':'Crop',
 'Pierwszy termin':'First sowing',
@@ -400,7 +415,7 @@ const soil=()=>{const n=today(),y0=yr(n);soilY??=n>env(y0).F?y0+1:y0;const Y=soi
  const keepC=$('p-crop').value,keepY=$('p-year').value;$('p-crop').innerHTML=crops.map(c=>`<option value="${c.id}">${c.name}</option>`).join('');if(keepC)$('p-crop').value=keepC;
  $('p-year').innerHTML=[0,1,2,3,4].map(i=>`<option>${y0-i}</option>`).join('');if(keepY)$('p-year').value=keepY;
  const beds=new Map,free=new Map;for(const r of recs){const k=bkey(r.bed),y=hy(r);if(!k){if(y===Y)free.set(r.crop,(free.get(r.crop)||0)+1);continue}if(!beds.has(k))beds.set(k,{name:tidy(r.bed),all:[]});beds.get(k).all.push({r,y})}
- $('beds').innerHTML=[...beds.values()].map(b=>`<option value="${esc(b.name)}">`).join('');
+ $('beds').innerHTML=[...new Map([...gm.items.filter(i=>i.kind==='bed').map(i=>[bkey(i.name),i.name]),...[...beds].map(([k,b])=>[k,b.name])]).values()].map(n=>`<option value="${esc(n)}">`).join('');
  $('s-past').querySelector('.go').disabled=!ready;drawRot();
  $('s-free').innerHTML=free.size?`<h2 style="margin-bottom:6px">${t('Na której grządce?','Which bed?')}</h2><p class="soft">${t(`Te uprawy z ${Y} r. nie mają jeszcze grządki. Wpisz jej nazwę, na przykład „Przy płocie”.`,`These sowings for ${Y} have no bed yet. Give it a name, such as “By the fence”.`)}</p>`+[...free].map(([id,k])=>`<form class="task" data-assign="${id}"><label>${C[id].name}${k>1?` (${k})`:''}<input list="beds" maxlength="60" required autocomplete="off"></label><button style="align-self:end">${t('Przypisz','Assign')}</button></form>`).join(''):'';
  $('s-beds').innerHTML=[...beds].sort((a,b)=>a[1].name.localeCompare(b[1].name,lang,{numeric:true})).map(([k,b])=>{
@@ -458,7 +473,7 @@ const drawYard=()=>{const n=today(),live=recs.filter(r=>r.status!=='done').map(r
   return`<button data-edit="${esc(r.id)}"><svg viewBox="-92 -107 184 196" aria-hidden="true"${ghost?' opacity=".55"':''}>${one(-60,.66)+one(60,.66)+one(0,1)}</svg><b>${esc(nm(r))}</b><span>${st}</span><span>${nf(r.row)} m</span></button>`};
  const beds=new Map;for(const x of live){const k=bkey(x.r.bed);if(!beds.has(k))beds.set(k,{name:tidy(x.r.bed),all:[]});beds.get(k).all.push(x)}
  $('g-beds').innerHTML=[...beds].sort((a,b)=>!a[0]-!b[0]||a[0].localeCompare(b[0],lang,{numeric:true})).map(([k,b])=>`<div class="yb">${k||beds.size>1?`<h3>${k?esc(b.name):t('Bez grządki','No bed')}</h3>`:''}<div class="yr">${b.all.map(draw).join('')}</div></div>`).join('')};
-const garden=()=>{drawYard();$('gstate').textContent=!ready?t('Otwieram zapisany ogród…','Opening your saved garden…'):db?'':t('Zapis tylko w tej przeglądarce, więc inne urządzenia go nie zobaczą.','Saved in this browser only, so other devices will not see it.');$('gstate').hidden=!$('gstate').textContent;
+const garden=()=>{drawYard();drawMap();$('gstate').textContent=!ready?t('Otwieram zapisany ogród…','Opening your saved garden…'):db?'':t('Zapis tylko w tej przeglądarce, więc inne urządzenia go nie zobaczą.','Saved in this browser only, so other devices will not see it.');$('gstate').hidden=!$('gstate').textContent;
  $('ics').hidden=!recs.length||!dl;$('bk').disabled=!ready;drawGuard();auto();soil();
  if(!recs.length){$('tasks').innerHTML=ready?`<div class="empty"><h2>${t('Nic tu jeszcze nie ma','Nothing planned yet')}</h2><p>${t('Zaplanuj kilka siewów i dodaj je tutaj. Powstanie lista tego, co siać, wysadzać i zbierać, a daty zbiorów zmienią się, gdy posiejesz wcześniej lub później.','Plan a run of sowings and add it here. You will get a list of what to sow, plant out and pick, with harvest dates that update when you sow early or late.')}</p><button class="go" data-go="stagger">${t('Zaplanuj marchew','Plan carrots')}</button></div>`:'';$('line').innerHTML='';return}
  const all=todo(),soon=all.filter(x=>x.d<=today()+14),show=soon.length?soon:all.slice(0,4);
@@ -476,8 +491,129 @@ const calendar=()=>{const n=today(),y0=yr(n),m0=mo(n),at=m=>{const y=m<m0?y0+1:y
  $('months').innerHTML=[...Array(12)].map((_,i)=>(m0+i)%12).map(m=>`<button data-m="${m}" aria-pressed="${m===month&&!q}">${MO[m]}</button>`).join('');
  $('list').innerHTML=h.map(({c,w,g})=>`<div class="crop"><div><b>${c.name}</b><br>${sad(c)?t('Sadzenie','Plant'):t('Siew','Sow')} ${sh(g.sow)}${c.how==='i'?t(' pod osłoną',' under cover'):''}, ${t('zbiór około','ready about')} ${lg(g.ready)}<br><span class="soft">${t('Okres od','Window')} ${sh(w.s)} ${t('do','to')} ${sh(w.e)}. ${c.flag.includes('once')?t('Wystarczy jeden termin.','One sowing is enough.'):t(`Rozłóż zbiory mniej więcej co ${c.gap} dni.`,`Stagger harvests about ${c.gap} days apart.`)}</span></div><button data-plan="${c.id}" data-d="${g.sow}">${t('Zaplanuj','Plan')}</button></div>`).join('')||`<p>${q?t('Nie ma takiego warzywa. Wpisz krótsze słowo.','No crop matches that. Try a shorter word.'):t('Przy Twoich datach przymrozków nic z listy nie pasuje do tego miesiąca. Wybierz inny.','Nothing on the list suits this month with your frost dates. Pick another month.')}</p>`};
 
+/* garden map: everything is a rectangle in cm. A bed belongs to the sowings that carry its name. */
+const KIND=['bed','path','tree','shed','compost'],kindName=k=>({bed:t('Grządka','Bed'),path:t('Ścieżka','Path'),tree:t('Drzewo','Tree'),shed:t('Altana','Shed'),compost:t('Kompostownik','Compost heap')})[k];
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),ten=v=>Math.round(v/10)*10,m1=v=>nf(Math.round(v/10)/10);
+const cleanMap=m=>{if(!m||!Array.isArray(m.items))return null;const n=(v,a,b,d)=>Number.isFinite(v)?clamp(ten(v),a,b):d,w=n(m.w,200,10000,800),h=n(m.h,200,10000,600),names=new Set,ids=new Set;
+ return{w,h,items:m.items.slice(0,300).flatMap(i=>{if(!i||!KIND.includes(i.kind))return[];const name=typeof i.name==='string'?tidy(i.name).slice(0,60):'',W=n(i.w,30,w,120),H=n(i.h,30,h,120);
+  if(i.kind==='bed'){if(!name||names.has(bkey(name)))return[];names.add(bkey(name))}
+  const id=/^[a-z0-9]{6,40}$/.test(i.id)&&!ids.has(i.id)?i.id:uid();ids.add(id);return[{id,kind:i.kind,name,w:W,h:H,x:n(i.x,0,w-W,0),y:n(i.y,0,h-H,0)}]})}};
+let gm={w:800,h:600,items:[]},sel=null,mY=null,mDay=null,zoom=1,drag=null,noClick=false;
+const beds=()=>gm.items.filter(i=>i.kind==='bed'),bedOf=k=>beds().find(b=>bkey(b.name)===k),filled=()=>recs.length+gm.items.length>0;
+const saveMap=async()=>{let ok=true;if(db){try{await db.doc('garden/map').set(gm)}catch{ok=false;fail()}}else ok=put();garden();return ok};
+// Rows follow the long side of a bed. Each sowing gets a strip across the short side for the days it is in the ground, so a later crop can reuse the space.
+const lines=(r,L)=>Math.max(1,Math.ceil(r.row*100/L-.05));
+const inBed=b=>recs.filter(r=>bkey(r.bed)===bkey(b.name));
+const lay=(b,list=inBed(b))=>{const L=Math.max(b.w,b.h),Z=Math.min(b.w,b.h),out=[],pin=x=>Number.isFinite(x.r.at)?0:1;
+ for(const x of list.map(r=>{const g=recG(r),n=lines(r,L),a=g.out??r.sow,need=n*SOIL[r.crop][5];return{r,g,n,a,z:r.status==='done'?Math.max(a,Math.min(g.end,today()-1)):r.ready||g.end>=today()||r.status==='planned'?g.end:today(),need,t:Math.min(Z,need),len:Math.min(L,r.row*100/n),o:null}}).sort((x,y)=>pin(x)-pin(y)||x.a-y.a||(x.r.id<y.r.id?-1:1))){
+  const hit=out.filter(y=>y.o!==null&&y.a<=x.z&&x.a<=y.z),free=o=>o>=0&&o+x.t<=Z&&hit.every(y=>o+x.t<=y.o||o>=y.o+y.t);
+  if(x.n===1||x.need<=Z)x.o=[...(pin(x)?[]:[Math.min(x.r.at,Z-x.t)]),...[0,...hit.map(y=>y.o+y.t)].sort((p,q)=>p-q)].find(free)??null;out.push(x)}
+ return out};
+// True when list fits as well as the bed does now, and r itself fits.
+const fits=(b,list,r)=>{const was=new Set(lay(b).filter(x=>x.o!==null).map(x=>x.r.id));return lay(b,list).every(x=>x.o!==null||x.r.id!==r.id&&!was.has(x.r.id))};
+const mDate=()=>{const n=today(),y0=yr(n);mY??=n>env(y0).F?y0+1:y0;if(mDay!==null&&yr(mDay)===mY)return mDay;return mY===y0&&beds().some(b=>lay(b).some(x=>x.a<=n&&n<=x.z))?n:D(mY,6,1)};
+const strip=(b,x,d,u,use)=>{const wide=b.w>=b.h,c=C[x.r.crop],p=clamp((d-x.g.sow)/(x.g.ready-x.g.sow),.05,1),q=Math.round(p*10)/10||.05,X=wide?b.x:b.x+x.o,Y=wide?b.y+x.o:b.y,W=wide?x.len:x.t,H=wide?x.t:x.len;
+ const gap=x.t/x.n,h=clamp(wide?Math.min(gap*1.15,x.t):gap*1.5,18,80),w=h*.625,A=Math.max(c.cm,(wide?w:h)*1.08),na=clamp(Math.floor(x.len/A),1,24),nc=clamp(Math.floor(x.t/((wide?h:w)*.86)),1,x.n);use.add(c.id+'|'+q);let s='';
+ for(let i=0;i<na;i++)for(let j=0;j<nc;j++){const l=(i+.5)*x.len/na,k=(j+.5)*x.t/nc;s+=`<use href="#p-${c.id}-${q*100|0}" x="${((wide?X+l:X+k)-w/2).toFixed(1)}" y="${((wide?Y+k:Y+l)-h/2).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}"/>`}
+ const f=[...Array(x.n)].map((_,j)=>{const k=(j+.5)*gap;return wide?`M${X+4} ${Y+k}H${X+W-4}`:`M${X+k} ${Y+4}V${Y+H-4}`}).join('');
+ return`<g data-crop="${esc(x.r.id)}"${drag?.crop===x.r&&drag.on?' opacity=".3"':''}><title>${esc(nm(x.r))}, ${sh(x.a)} – ${sh(x.z)}</title><rect x="${X+1}" y="${Y+1}" width="${W-2}" height="${H-2}" rx="4" fill="${c.color}" fill-opacity=".24" stroke="${c.color}" stroke-opacity=".7" stroke-width="${u}"/><path d="${f}" stroke="#0004" stroke-width="${2*u}" stroke-dasharray="${4*u} ${4*u}"/>${s}</g>`};
+const thing=i=>{const r=`x="${i.x}" y="${i.y}" width="${i.w}" height="${i.h}"`,cx=i.x+i.w/2,cy=i.y+i.h/2;
+ if(i.kind==='path')return`<rect ${r} rx="6" fill="var(--path)"/>`;
+ if(i.kind==='tree')return`<ellipse cx="${cx}" cy="${cy}" rx="${i.w/2}" ry="${i.h/2}" fill="#4d8a45" fill-opacity=".85"/><ellipse cx="${cx-i.w*.1}" cy="${cy-i.h*.1}" rx="${i.w*.3}" ry="${i.h*.3}" fill="#6fae5c" fill-opacity=".8"/><circle cx="${cx}" cy="${cy}" r="${Math.min(i.w,i.h)*.07}" fill="#7a5433"/>`;
+ if(i.kind==='shed')return`<rect ${r} rx="4" fill="#a4603c"/><path d="M${i.x} ${i.y}L${i.x+i.w} ${i.y+i.h}M${i.x+i.w} ${i.y}L${i.x} ${i.y+i.h}" stroke="#0003" stroke-width="4"/><rect x="${i.x+i.w*.25}" y="${i.y+i.h*.25}" width="${i.w*.5}" height="${i.h*.5}" fill="#c07a50"/>`;
+ return`<rect ${r} rx="4" fill="#4a3524" stroke="#a87a4c" stroke-width="8"/><circle cx="${cx-i.w*.15}" cy="${cy}" r="${Math.min(i.w,i.h)*.12}" fill="#7a9a4a"/><circle cx="${cx+i.w*.18}" cy="${cy-i.h*.12}" r="${Math.min(i.w,i.h)*.1}" fill="#b5722f"/>`};
+const mapErr=(x,b)=>{const y=yr(x.g.ready),s=tooSoon(x.r.crop,bkey(b.name),y);return[x.o===null&&t('Nie mieści się w grządce w tym czasie. Zmniejsz liczbę rzędów, przesuń datę albo powiększ grządkę.','Does not fit in the bed at that time. Use fewer rows, move the date or enlarge the bed.'),s&&soonText(x.r.crop,s,y)].filter(Boolean)};
+const ofYear=(b,l=lay(b))=>l.filter(x=>yr(x.a)<=mY&&yr(x.z)>=mY||hy(x.r)===mY).sort((p,q)=>p.a-q.a);
+const drawSvg=()=>{const box=$('m-box'),v=$('m-svg'),d=mDate(),k=Math.max(.02,Math.min((box.clientWidth-36)/gm.w,Math.max(360,innerHeight*.72)/gm.h))*zoom,u=1/k,use=new Set;
+ v.setAttribute('viewBox',`${-28*u} ${-24*u} ${gm.w+34*u} ${gm.h+30*u}`);v.setAttribute('width',gm.w*k+34);v.setAttribute('height',gm.h*k+30);
+ const st=[100,200,500,1000,2000].find(s=>s*k>=34)||5000;let tags='',s=`<rect width="${gm.w}" height="${gm.h}" rx="${6*u}" fill="var(--grass)"/>`,g='',T=(x,y,a,q)=>`<text x="${x}" y="${y}" font-size="${12*u}" text-anchor="${a}" fill="var(--soft)">${q}</text>`;
+ for(let x=st;x<gm.w;x+=st)g+=`M${x} 0V${gm.h}`;for(let y=st;y<gm.h;y+=st)g+=`M0 ${y}H${gm.w}`;s+=`<path d="${g}" stroke="var(--grid)" stroke-width="${u}"/>`;
+ for(let x=0;x<=gm.w;x+=st)s+=T(x,-8*u,'middle',x/100);for(let y=st;y<=gm.h;y+=st)s+=T(-7*u,y+4*u,'end',y/100);
+ const over=drag?.on&&drag.crop!==undefined&&drag.p?bedAt(drag.p):null;
+ for(const i of[...gm.items].sort((a,b)=>['path','compost','shed','bed','tree'].indexOf(a.kind)-['path','compost','shed','bed','tree'].indexOf(b.kind)||(a.id===sel)-(b.id===sel))){const on=i.id===sel,l=i.kind==='bed'?lay(i):null,bad=l&&ofYear(i,l).some(x=>mapErr(x,i).length),name=i.name||kindName(i.kind);
+  let q=l?`<rect x="${i.x}" y="${i.y}" width="${i.w}" height="${i.h}" rx="5" fill="var(--soil)" stroke="#a87a4c" stroke-width="${Math.max(5,2*u)}"/>`+l.filter(x=>x.o!==null&&x.a<=d&&d<=x.z).map(x=>strip(i,x,d,u,use)).join(''):thing(i);
+  const f=13*u,W=(name.length+(bad?2:0))*f*.56+10*u,up=W>i.w&&i.h>=W;
+  if(l||i.name||i.kind!=='path'&&(up||W<=i.w)){tags+=`<g pointer-events="none"${up?` transform="translate(${i.x+i.y+23*u} ${i.y-i.x}) rotate(90)"`:''}><rect x="${i.x+2*u}" y="${i.y+2*u}" width="${W}" height="${19*u}" rx="${5*u}" fill="#241710" fill-opacity=".82"/><text x="${i.x+7*u}" y="${i.y+16*u}" font-size="${f}" font-weight="600" fill="#fff3e6">${bad?'⚠ ':''}${esc(name)}</text></g>`}
+  if(on||over===i)q+=`<rect x="${i.x-3*u}" y="${i.y-3*u}" width="${i.w+6*u}" height="${i.h+6*u}" rx="${6*u}" fill="none" stroke="var(--pick)" stroke-width="${3*u}" pointer-events="none"/>`;
+  if(on)q+=`<g data-h="1" style="cursor:nwse-resize"><circle cx="${i.x+i.w}" cy="${i.y+i.h}" r="${20*u}" fill="transparent"/><circle cx="${i.x+i.w}" cy="${i.y+i.h}" r="${8*u}" fill="var(--pick)" stroke="var(--bg)" stroke-width="${2*u}"/></g>`;
+  s+=`<g data-item="${i.id}" class="${on?'sel':''}" tabindex="0" role="button" aria-pressed="${on}" aria-label="${esc(name)}, ${m1(i.w)} × ${m1(i.h)} m${bad?', '+t('wymaga uwagi','needs attention'):''}">${q}</g>`}
+ s+=tags;if(!gm.items.length)s+=`<text x="${gm.w/2}" y="${gm.h/2}" text-anchor="middle" font-size="${17*u}" font-weight="600" fill="var(--ink)">${t('Dodaj pierwszą grządkę','Add your first bed')}</text>`;
+ if(over!==null&&over!==undefined||drag?.on&&drag.p){const c=drag.c||C[drag.crop?.crop];if(c){use.add(c.id+'|1');s+=`<use href="#p-${c.id}-100" x="${drag.p[0]-20*u}" y="${drag.p[1]-32*u}" width="${40*u}" height="${64*u}" pointer-events="none"/>`}}
+ v.innerHTML='<defs>'+[...use].map(x=>{const[c,p]=x.split('|');return`<symbol id="p-${c}-${p*100|0}" viewBox="-60 -108 120 192">${plant(C[c],+p)}</symbol>`}).join('')+'</defs>'+s};
+const bedAt=p=>beds().filter(b=>p[0]>=b.x&&p[0]<=b.x+b.w&&p[1]>=b.y&&p[1]<=b.y+b.h).pop();
+const palette=b=>{const key=b?bkey(b.name):null,nx=b?nextFor(key,mY):null,rank=nx?nx.groups.map(g=>g[0]):[];
+ const l=crops.map(c=>{const w=seasonOf(c,mY),off=w.none||w.e<today(),clashes=!!b&&!off&&!!tooSoon(c.id,key,mY),i=rank.indexOf(SOIL[c.id][1]);return{c,off,clashes,n:off?9:clashes?8:i<0?7:i}}).sort((p,q)=>p.n-q.n);
+ return`<h3>${t('Dodaj warzywo','Add a crop')}</h3><p class="soft">${b?`${nx.why} ${t('Najlepsze są na początku.','The best are first.')}`:t('Przeciągnij warzywo na grządkę albo najpierw wybierz grządkę.','Drag a crop onto a bed, or choose a bed first.')}</p><div class="pal">${l.map(x=>`<button data-mx="crop" data-c="${x.c.id}"${x.off?' disabled':''} title="${x.off?t('W tym sezonie jest już za późno','Too late for this season'):x.clashes?t('Ta sama rodzina rosła tu niedawno','The same family grew here recently'):''}">${icon(x.c,34)}<span>${x.clashes?'⚠ ':''}${word(x.c)}</span></button>`).join('')}</div>`};
+const drawSide=()=>{const i=gm.items.find(x=>x.id===sel),b=i?.kind==='bed'?i:null,d=mDate(),num=(k,l,v,a,z)=>`<label>${l}<input type="number" data-f="${k}" value="${v/100}" min="${a}" max="${z}" step="0.1" inputmode="decimal"></label>`;let h='';
+ if(i){h+=`<div class="sec"><h2>${esc(i.name||kindName(i.kind))}</h2><label>${t('Nazwa','Name')}<input data-f="name" maxlength="60" value="${esc(i.name)}" autocomplete="off"></label><div class="two">${num('w',t('Szerokość na mapie, m','Width on the map, m'),i.w,.3,gm.w/100)}${num('h',t('Wysokość na mapie, m','Height on the map, m'),i.h,.3,gm.h/100)}</div><div class="bar"><button data-mx="turn">${t('Obróć','Turn')}</button><button data-mx="copy">${t('Powiel','Duplicate')}</button><button data-mx="del" class="warn">${t('Usuń z mapy','Remove from map')}</button></div></div>`}
+ if(b){const all=lay(b),l=ofYear(b,all),Z=Math.min(b.w,b.h),used=all.filter(x=>x.o!==null&&x.a<=d&&d<=x.z).reduce((s,x)=>s+x.t,0),free=recs.filter(r=>r.status!=='done'&&!bkey(r.bed));
+  h+=`<div class="sec"><h3>${t('Uprawy w sezonie','Crops in')} ${mY}</h3><p class="soft">${lg(d)}: ${t(`zajęte ${nf(used)} z ${nf(Z)} cm szerokości grządki.`,`${nf(used)} of ${nf(Z)} cm of the bed’s width in use.`)}</p><div class="use"><i style="width:${(used/Z*100).toFixed(1)}%"></i></div>${l.map(x=>`<div class="mc"><div class="wi">${icon(C[x.r.crop],34)}<div><b>${esc(nm(x.r))}</b><br><span class="soft">${t('W ziemi od','In the ground')} ${sh(x.a)} ${t('do','to')} ${sh(x.z)}</span></div></div><div class="bar"><button data-mx="less" data-r="${esc(x.r.id)}" aria-label="${t('Mniej rzędów','Fewer rows')}: ${esc(nm(x.r))}"${x.n<2?' disabled':''}>−</button><span>${lang==='pl'?pl(x.n,'rząd','rzędy','rzędów'):en(x.n,'row')}</span><button data-mx="more" data-r="${esc(x.r.id)}" aria-label="${t('Więcej rzędów','More rows')}: ${esc(nm(x.r))}">+</button><button data-edit="${esc(x.r.id)}">${t('Zmień','Edit')}</button></div>${mapErr(x,b).map(m=>`<p class="warn">${esc(m)}</p>`).join('')}</div>`).join('')||`<p style="margin-top:8px">${t('Nic tu jeszcze nie zaplanowano. Wybierz warzywo poniżej.','Nothing planned here yet. Choose a crop below.')}</p>`}</div>`;
+  if(free.length)h+=`<div class="sec"><h3>${t('Uprawy bez grządki','Sowings with no bed')}</h3><p class="soft">${t('Wybierz, żeby przenieść je tutaj.','Choose one to move it here.')}</p><div class="bar">${free.map(r=>`<button data-mx="take" data-r="${esc(r.id)}">${esc(nm(r))}, ${sh(r.sow)}</button>`).join('')}</div></div>`}
+ if(!i){const lost=new Map;for(const r of recs)if(r.status!=='done'&&bkey(r.bed)&&!bedOf(bkey(r.bed)))lost.set(bkey(r.bed),tidy(r.bed));
+  if(lost.size)h+=`<div class="sec"><h3>${t('Grządki, których nie ma na mapie','Beds missing from the map')}</h3><div class="bar">${[...lost.values()].map(n=>`<button data-mx="place" data-n="${esc(n)}">${t('Dodaj','Add')}: ${esc(n)}</button>`).join('')}</div></div>`;
+  h+=`<div class="sec"><h3>${t('Rozmiar ogrodu','Garden size')}</h3><div class="two">${num('gw',t('Szerokość, m','Width, m'),gm.w,2,100)}${num('gh',t('Długość, m','Length, m'),gm.h,2,100)}</div></div>`}
+ if(!i||b)h+=`<div class="sec">${palette(b)}</div>`;$('m-side').innerHTML=h};
+const drawMap=()=>{if($('v-map').hidden)return;if(sel&&!gm.items.some(i=>i.id===sel))sel=null;const d=mDate(),y0=yr(today()),s=$('m-day'),f=document.activeElement?.closest?.('#m-svg [data-item]')?.dataset.item;
+ $('m-year').innerHTML=[y0-1,y0,y0+1,y0+2].map(y=>`<option${y===mY?' selected':''}>${y}</option>`).join('');s.min=D(mY,0,1);s.max=D(mY,11,31);s.value=d;s.setAttribute('aria-valuetext',lg(d));$('m-when').textContent=t(`Mapa na ${lg(d)}`,`Map on ${lg(d)}`);
+ const a=$('m-add'),v=`<option value="">${t('Dodaj coś innego','Add something else')}</option>`+KIND.slice(1).map(k=>`<option value="${k}">${kindName(k)}</option>`).join('');if(a.innerHTML!==v)a.innerHTML=v;$('m-out').disabled=zoom<=1;$('m-in').disabled=zoom>=6;
+ drawSvg();drawSide();if(f)$('m-svg').querySelector(`[data-item="${f}"]`)?.focus({preventScroll:true})};
+const freshName=()=>{let n=1;const used=new Set([...beds(),...recs.map(r=>({name:r.bed}))].map(b=>bkey(b.name)));while(used.has(bkey(kindName('bed')+' '+n)))n++;return kindName('bed')+' '+n};
+const addItem=async(kind,name,w,h)=>{if(!ready)return;const last=beds().pop(),z={bed:last?[last.w,last.h]:[120,300],path:[60,300],tree:[250,250],shed:[250,200],compost:[100,100]}[kind];w=Math.min(w??z[0],gm.w);h=Math.min(h??z[1],gm.h);
+ const spot=(w,h,g)=>{for(let y=g?20:0;y+h<=gm.h;y+=10)for(let x=g?20:0;x+w<=gm.w;x+=10)if(gm.items.every(i=>x+w+g<=i.x||i.x+i.w+g<=x||y+h+g<=i.y||i.y+i.h+g<=y))return[x,y]};
+ const p=spot(w,h,40)||spot(w,h,0);if(!p)return toast(t('Nie ma wolnego miejsca. Powiększ ogród albo zmniejsz grządki.','There is no free space. Enlarge the garden or make the beds smaller.'));
+ const i={id:uid(),kind,name:name??(kind==='bed'?freshName():''),x:p[0],y:p[1],w,h};gm.items.push(i);sel=i.id;await saveMap()};
+const undoMap=s=>async()=>{gm=JSON.parse(s);await saveMap()};
+const plantIn=async(c,b,off)=>{if(!ready)return;const w=seasonOf(c,mY);if(w.none||w.e<today())return toast(t('W tym sezonie jest już za późno. Wybierz następny.','It is too late for this season. Choose the next one.'));sel=b.id;const l=inBed(b),L=Math.max(b.w,b.h);
+ for(let s=Math.max(w.s,today());s<=w.e;s+=3){const r={id:uid(),crop:c.id,sow:s,row:L/100,status:'planned',variety:'',bed:b.name,note:''};if(off!==undefined)r.at=clamp(Math.round((off-Math.min(SOIL[c.id][5],Math.min(b.w,b.h))/2)/5)*5,0,1e4);if(!fits(b,[...l,r],r))continue;
+  const x=lay(b,[...l,r]).find(x=>x.r.id===r.id),d=mDate(),bad=mapErr(x,b);if(d<x.a||d>x.z)mDay=clamp(x.g.ready,D(mY,0,1),D(mY,11,31));r.at=x.o;if(await save(r))toast(`${word(c)}: ${sad(c)?t('sadzenie','plant'):t('siew','sow')} ${sh(s)}, ${t('zbiór około','ready about')} ${sh(x.g.ready)}. ${bad.join(' ')}`,()=>del(r.id));return}
+ drawMap();toast(t(`${b.name}: w sezonie ${mY} nie ma już miejsca na ten rodzaj uprawy.`,`${b.name}: there is no room left for this crop in ${mY}.`))};
+const moveCrop=async(r,b,off)=>{const n={...r,bed:b.name};delete n.at;if(off!==undefined){const L=Math.max(b.w,b.h),Z=Math.min(b.w,b.h),w=Math.min(Z,lines(r,L)*SOIL[r.crop][5]);n.at=clamp(Math.round((off-w/2)/5)*5,0,Z-w)}
+ sel=b.id;if(!await save(n))return;const x=lay(b).find(x=>x.r.id===r.id),bad=x?mapErr(x,b):[];toast(`${nm(r)}: ${b.name}. ${bad.join(' ')}`,()=>save(r))};
+const setField=async(k,v)=>{const i=gm.items.find(x=>x.id===sel),was=JSON.stringify(gm);
+ if(k==='name'){v=tidy(v);if(!i||v===i.name)return;if(i.kind==='bed'){if(!v||beds().some(b=>b!==i&&bkey(b.name)===bkey(v))){toast(v?t('Taka grządka już jest na mapie. Wybierz inną nazwę.','That bed is already on the map. Choose another name.'):t('Grządka musi mieć nazwę.','A bed needs a name.'));return drawMap()}
+   const mine=inBed(i);i.name=v;if(bkey(S.bed)&&!bedOf(bkey(S.bed))){S.bed=v;fields()}for(const r of mine)if(!await save({...r,bed:v}))break}else i.name=v;return saveMap()}
+ v=ten(parseFloat(v)*100);if(!Number.isFinite(v))return drawMap();
+ if(k==='gw'||k==='gh'){const s=k==='gw'?'w':'h',p=s==='w'?'x':'y',min=Math.max(200,...gm.items.map(q=>q[p]+q[s]));if(v<min)toast(t(`Najmniejszy rozmiar, który mieści wszystko na mapie, to ${m1(min)} m.`,`The smallest size that holds everything on the map is ${m1(min)} m.`));gm[s]=clamp(v,min,10000)}
+ else if(i){i[k]=clamp(v,30,gm[k]);const p=k==='w'?'x':'y';i[p]=Math.min(i[p],gm[k]-i[k])}
+ if(JSON.stringify(gm)===was)return drawMap();return saveMap()};
+$('m-side').onchange=e=>{const k=e.target.dataset.f;if(k)setField(k,e.target.value)};
+$('m-year').onchange=e=>{const d=mDate();mY=+e.target.value;mDay=D(mY,mo(d),dt(d).getUTCDate());drawMap()};
+$('m-day').oninput=e=>{mDay=+e.target.value;drawMap()};
+$('m-bed').onclick=()=>addItem('bed');$('m-add').onchange=e=>{const k=e.target.value;e.target.value='';if(k)addItem(k)};
+const setZoom=z=>{const b=$('m-box'),k=clamp(z,1,6)/zoom,x=(b.scrollLeft+b.clientWidth/2)*k,y=(b.scrollTop+b.clientHeight/2)*k;zoom*=k;drawMap();b.scrollTo(x-b.clientWidth/2,y-b.clientHeight/2)};
+$('m-in').onclick=()=>setZoom(zoom*1.5);$('m-out').onclick=()=>setZoom(zoom/1.5);
+$('m-side').addEventListener('click',async e=>{const k=e.target.closest('[data-mx]');if(!k)return;const a=k.dataset.mx,i=gm.items.find(x=>x.id===sel),r=recs.find(x=>x.id===k.dataset.r),was=JSON.stringify(gm);
+ if(a==='crop'){if(noClick){noClick=false;return}if(i?.kind==='bed')plantIn(C[k.dataset.c],i);else toast(t('Najpierw wybierz grządkę na mapie.','Choose a bed on the map first.'))}
+ else if(a==='place')addItem('bed',k.dataset.n);
+ else if(!i)return;
+ else if(a==='turn'){if(i.h>gm.w||i.w>gm.h)return toast(t('Po obróceniu nie zmieści się w ogrodzie.','It would not fit in the garden when turned.'));[i.w,i.h]=[i.h,i.w];i.x=Math.min(i.x,gm.w-i.w);i.y=Math.min(i.y,gm.h-i.h);saveMap()}
+ else if(a==='copy')addItem(i.kind,i.kind==='bed'?undefined:i.name,i.w,i.h);
+ else if(a==='del'){const n=i.kind==='bed'?inBed(i).length:0;gm.items=gm.items.filter(x=>x!==i);sel=null;if(await saveMap())toast(t('Usunięto z mapy.','Removed from the map.')+(n?t(' Uprawy z tej grządki zostały w ogrodzie.',' The sowings from this bed are still in your garden.'):''),undoMap(was))}
+ else if(a==='take'&&r)moveCrop(r,i);
+ else if((a==='more'||a==='less')&&r){const L=Math.max(i.w,i.h),n={...r,row:Math.min(500,Math.round((lines(r,L)+(a==='more'?1:-1))*L/10)/10)};if(a==='more'&&!fits(i,inBed(i).map(x=>x.id===r.id?n:x),n))return toast(t('W tym czasie nie ma miejsca na kolejny rząd.','There is no room for another row at that time.'));save(n)}});
+/* map: mouse, touch and keys. On a touch screen an item moves only once it is chosen, so the page can still scroll. */
+const mpt=e=>{const v=$('m-svg'),r=v.getBoundingClientRect(),b=v.viewBox.baseVal;return[b.x+(e.clientX-r.left)*b.width/r.width,b.y+(e.clientY-r.top)*b.height/r.height]};
+$('m-svg').addEventListener('touchstart',e=>{if(e.touches.length===1&&e.target.closest('.sel'))e.preventDefault()},{passive:false});
+$('m-svg').onpointerdown=e=>{noClick=false;const g=e.target.closest('[data-item]');if(!g||e.button||!ready||!e.isPrimary||e.pointerType==='touch'&&g.dataset.item!==sel)return;const i=gm.items.find(x=>x.id===g.dataset.item),c=e.target.closest('[data-crop]');
+ drag={i,was:JSON.stringify(gm),x:i.x,y:i.y,w:i.w,h:i.h,size:!!e.target.closest('[data-h]'),from:mpt(e),cx:e.clientX,cy:e.clientY,on:false};if(c)drag.crop=recs.find(r=>r.id===c.dataset.crop)};
+$('m-side').onpointerdown=e=>{noClick=false;const k=e.target.closest('[data-mx=crop]');if(!k||k.disabled||e.button||e.pointerType==='touch'||!ready)return;drag={c:C[k.dataset.c],crop:null,cx:e.clientX,cy:e.clientY,on:false}};
+addEventListener('pointermove',e=>{if(!drag||!e.isPrimary)return;if(!drag.on){if(Math.hypot(e.clientX-drag.cx,e.clientY-drag.cy)<6)return;drag.on=true;document.body.classList.add('drag');if(drag.i)sel=drag.i.id}
+ const p=mpt(e),{i}=drag;if(drag.crop!==undefined)drag.p=p;
+ else if(drag.size){i.w=clamp(ten(drag.w+p[0]-drag.from[0]),30,gm.w-i.x);i.h=clamp(ten(drag.h+p[1]-drag.from[1]),30,gm.h-i.y)}
+ else{i.x=clamp(ten(drag.x+p[0]-drag.from[0]),0,gm.w-i.w);i.y=clamp(ten(drag.y+p[1]-drag.from[1]),0,gm.h-i.h)}
+ drawSvg()});
+const endDrag=async(e,stop)=>{const d=drag;if(!d||!e.isPrimary)return;drag=null;document.body.classList.remove('drag');if(!d.on)return;noClick=true;setTimeout(()=>noClick=false,50);
+ if(stop){if(d.i)gm=JSON.parse(d.was);return drawMap()}
+ if(d.crop===undefined)return JSON.stringify(gm)===d.was?drawMap():saveMap();
+ const b=d.p&&bedAt(d.p);if(!b)return drawMap();const off=b.w>=b.h?d.p[1]-b.y:d.p[0]-b.x;d.crop?moveCrop(d.crop,b,off):plantIn(d.c,b,off)};
+addEventListener('pointerup',e=>endDrag(e));addEventListener('pointercancel',e=>endDrag(e,true));
+$('m-svg').onclick=e=>{if(noClick)return;const id=e.target.closest('[data-item]')?.dataset.item??null;if(id!==sel){sel=id;drawMap()}};
+$('m-svg').onkeydown=e=>{const g=e.target.closest('[data-item]'),i=g&&gm.items.find(x=>x.id===g.dataset.item),v={ArrowLeft:[-10,0],ArrowRight:[10,0],ArrowUp:[0,-10],ArrowDown:[0,10]}[e.key];if(!i)return;
+ if(e.key==='Enter'||e.key===' '){e.preventDefault();sel=i.id;drawMap()}else if(v&&i.id===sel){e.preventDefault();i.x=clamp(i.x+v[0],0,gm.w-i.w);i.y=clamp(i.y+v[1],0,gm.h-i.h);saveMap()}};
+addEventListener('resize',()=>drawMap());
+
 /* saving */
-const LK='sowing-planner-v1',put=()=>{try{localStorage.setItem(LK,JSON.stringify({recs,F}));navigator.storage?.persist?.().catch(()=>{});return true}catch{toast(t('Ta przeglądarka nie zapisuje danych. Zapisz plik kopii, zanim zamkniesz stronę.','This browser is not saving your data. Save a backup file before you close the page.'));return false}};
+const LK='sowing-planner-v1',put=()=>{try{localStorage.setItem(LK,JSON.stringify({recs,F,map:gm}));navigator.storage?.persist?.().catch(()=>{});return true}catch{toast(t('Ta przeglądarka nie zapisuje danych. Zapisz plik kopii, zanim zamkniesz stronę.','This browser is not saving your data. Save a backup file before you close the page.'));return false}};
 let tt;const toast=(m,undo)=>{const el=$('toast');el.textContent=m;if(undo){const b=document.createElement('button');b.textContent=t('Cofnij','Undo');b.onclick=()=>{el.hidden=true;undo()};el.append(b)}el.hidden=false;clearTimeout(tt);tt=setTimeout(()=>el.hidden=true,7000)};
 const fail=()=>toast(t('Nie udało się zapisać. Sprawdź połączenie i spróbuj ponownie.','That did not save. Check your connection and try again.'));
 const save=async r=>{if(!db){recs=[...recs.filter(x=>x.id!==r.id),r];put();garden();return true}try{const{id,...v}=r;await db.doc('sowings/'+id).set(v);return true}catch{fail();return false}};
@@ -487,7 +623,7 @@ const okF=f=>f&&['lm','ld','fm','fd'].every(k=>Number.isInteger(f[k]));
 const setF=f=>{F=f;memo={};frostBtn();month=null;if(!touched)pickCrop(S.crop);fields();render()};
 const frostBtn=()=>$('frost').textContent=t(`${F.set?'Przymrozki:':'Ustaw daty przymrozków:'} do ${F.ld} ${ms(F.lm)}, od ${F.fd} ${ms(F.fm)}`,`${F.set?'Frost:':'Set your frost dates:'} until ${F.ld} ${ms(F.lm)}, from ${F.fd} ${ms(F.fm)}`);
 let dl=null,touched=false;
-const readLocal=()=>{let raw=null;try{raw=localStorage.getItem(LK);const o=JSON.parse(raw||'{}');recs=(o.recs||[]).filter(okRec);if(okF(o.F))setF(o.F)}catch{try{if(raw)localStorage.setItem(LK+'-damaged',raw)}catch{}}};
+const readLocal=()=>{let raw=null;try{raw=localStorage.getItem(LK);const o=JSON.parse(raw||'{}');recs=(o.recs||[]).filter(okRec);gm=cleanMap(o.map)??gm;if(okF(o.F))setF(o.F)}catch{try{if(raw)localStorage.setItem(LK+'-damaged',raw)}catch{}}};
 const local=()=>{readLocal();ready=true;btns();garden();land();folderStart()};
 // Another tab changed the garden: take its version, so this tab can't save an old one over it.
 addEventListener('storage',e=>{if(!db&&ready&&e.key===LK&&e.newValue){readLocal();garden()}});
@@ -499,10 +635,11 @@ const connect=async()=>{const cl=window.claude;if(!cl?.use){dl={save:async({file
  if(!d){clearTimeout(late);return local()}db=d;
  const err=()=>{clearTimeout(late);$('store').textContent=$('gstate').textContent=t('Nie udało się otworzyć zapisanego ogrodu. Odśwież stronę, żeby spróbować ponownie.','Your saved garden could not be opened. Reload to try again.');$('gstate').hidden=false};
  db.collection('sowings').onSnapshot(s=>{clearTimeout(late);recs=s.docs.map(x=>({...x.data(),id:x.id})).filter(okRec);if(!s.metadata?.fromCache)fresh=true;if(!ready&&s.metadata?.fromCache&&!recs.length)return;ready=true;btns();garden();land()},err);
+ db.doc('garden/map').onSnapshot(s=>{const m=s.exists&&cleanMap(s.data());if(m&&!drag){gm=m;garden()}},()=>{});
  db.doc('garden/frost').onSnapshot(s=>{if(!s.metadata?.fromCache)frostIn=true;if(s.exists&&okF(s.data()))setF({...s.data()});else auto()},()=>{})};
 
 /* events */
-const view=v=>{if(!$('v-'+v))v='stagger';cur=v;for(const x of['stagger','garden','calendar','soil']){$('v-'+x).hidden=x!==v;const a=document.querySelector(`nav a[href="#${x}"]`);x===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')}};
+const view=v=>{if(!$('v-'+v))v='stagger';cur=v;for(const x of['stagger','map','garden','calendar','soil']){$('v-'+x).hidden=x!==v;const a=document.querySelector(`nav a[href="#${x}"]`);x===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')}drawMap()};
 const render=()=>{stagger();garden();calendar()};
 const go=v=>{location.hash=v;view(v);scrollTo(0,0)};
 addEventListener('hashchange',()=>view(location.hash.slice(1)));
@@ -551,7 +688,7 @@ $('ics').onclick=async()=>{const x=s=>String(s).replace(/[\\;,]/g,'\\$&').replac
  L.push('END:VCALENDAR');try{await dl.save({filename:t('ogrod.ics','garden.ics'),data:new Blob([L.join('\r\n')+'\r\n'],{type:'text/calendar'})})}catch{toast(t('Nie zapisano pliku kalendarza.','The calendar file was not saved.'))}};
 /* backup: a JSON file with readable dates, the same for every version of this page */
 const STAGES=['planned','sown','out','done'];
-const pack=()=>JSON.stringify({app:'sowing-planner',version:1,saved:iso(today()),frost:{lm:F.lm,ld:F.ld,fm:F.fm,fd:F.fd,set:!!F.set},sowings:recs.slice().sort((a,b)=>a.id<b.id?-1:1).map(r=>({id:r.id,crop:r.crop,sow:iso(r.sow),row:r.row,status:r.status,variety:r.variety||'',bed:r.bed||'',note:r.note||'',outOn:r.outOn?iso(r.outOn):null,ready:r.ready?iso(r.ready):null}))},null,1);
+const pack=()=>JSON.stringify({app:'sowing-planner',version:1,saved:iso(today()),frost:{lm:F.lm,ld:F.ld,fm:F.fm,fd:F.fd,set:!!F.set},sowings:recs.slice().sort((a,b)=>a.id<b.id?-1:1).map(r=>({id:r.id,crop:r.crop,sow:iso(r.sow),row:r.row,status:r.status,variety:r.variety||'',bed:r.bed||'',note:r.note||'',outOn:r.outOn?iso(r.outOn):null,ready:r.ready?iso(r.ready):null,at:r.at??null})),map:gm.items.length?gm:null},null,1);
 const goodF=f=>okF(f)&&[[f.lm,f.ld],[f.fm,f.fd]].every(([m,d])=>m>=0&&m<12&&d>0&&d<=new Date(2025,m+1,0).getDate());
 // Returns {recs,frost,skipped,saved} or throws a message for the reader. Unknown fields are dropped.
 const unpack=s=>{let o;try{o=JSON.parse(s)}catch{throw t('To nie jest kopia z tego planera albo tekst jest niepełny.','This is not a backup from this planner, or the text is incomplete.')}
@@ -560,14 +697,16 @@ const unpack=s=>{let o;try{o=JSON.parse(s)}catch{throw t('To nie jest kopia z te
  const txt=(v,n)=>typeof v==='string'?v.slice(0,n):'',day=v=>{const d=typeof v==='string'?un(v):null;return d!==null&&yr(d)>=2000&&yr(d)<=2100?d:null},m=new Map;let skipped=0;
  for(const r of o.sowings){const sow=day(r?.sow);if(!r||!Object.hasOwn(C,r.crop)||sow===null){skipped++;continue}
   const id=/^[a-z0-9]{6,40}$/.test(r.id)?r.id:uid(),rd=day(r.ready),row=+r.row;
-  m.set(id,{id,crop:r.crop,sow,row:row>=.1&&row<=500?row:2,status:STAGES.includes(r.status)?r.status:'planned',variety:txt(r.variety,60),bed:txt(r.bed,60),note:txt(r.note,300),outOn:day(r.outOn),ready:rd>sow?rd:null})}
- const f=o.frost;return{recs:[...m.values()],frost:goodF(f)?{lm:f.lm,ld:f.ld,fm:f.fm,fd:f.fd,set:f.set===true}:null,skipped,saved:day(o.saved)}};
+  m.set(id,{id,crop:r.crop,sow,row:row>=.1&&row<=500?row:2,status:STAGES.includes(r.status)?r.status:'planned',variety:txt(r.variety,60),bed:txt(r.bed,60),note:txt(r.note,300),outOn:day(r.outOn),ready:rd>sow?rd:null,...(Number.isFinite(r.at)?{at:clamp(r.at,0,1e4)}:{})})}
+ const f=o.frost;return{recs:[...m.values()],frost:goodF(f)?{lm:f.lm,ld:f.ld,fm:f.fm,fd:f.fd,set:f.set===true}:null,map:cleanMap(o.map),skipped,saved:day(o.saved)}};
+// Beds from a merged backup join the map unless the same one is already there.
+const joinMap=m=>{if(!m?.items.length)return null;if(!gm.items.length)return m;const ids=new Set(gm.items.map(i=>i.id)),add=m.items.filter(i=>!ids.has(i.id)&&!(i.kind==='bed'&&bedOf(bkey(i.name))));return add.length?{w:Math.max(gm.w,m.w),h:Math.max(gm.h,m.h),items:[...gm.items,...add]}:null};
 // Makes the garden equal to next. New rows are written before any are removed, so a failure never loses data.
-const apply=async(next,f)=>{if(!db){recs=next;if(f)setF(f);put();garden();return true}
+const apply=async(next,f,m)=>{if(!db){recs=next;if(m)gm=m;if(f)setF(f);put();garden();return true}
  const old=new Map(recs.map(r=>[r.id,r])),keep=new Set(next.map(r=>r.id)),key=r=>JSON.stringify(Object.entries(r).sort());
  const run=async(a,fn)=>{for(let i=0;i<a.length;i+=8)await Promise.all(a.slice(i,i+8).map(fn))};
  try{await run(next.filter(r=>!old.has(r.id)||key(old.get(r.id))!==key(r)),({id,...v})=>db.doc('sowings/'+id).set(v));
-  if(f)await db.doc('garden/frost').set(f);
+  if(f)await db.doc('garden/frost').set(f);if(m)await db.doc('garden/map').set(m);
   await run([...old.keys()].filter(id=>!keep.has(id)),id=>db.doc('sowings/'+id).delete());return true}catch{return false}};
 /* automatic copies: one a day, plus one whenever sowings disappear or an import starts. An empty garden is never copied. */
 const BK='sowing-planner-backups',DAYS=14,EXTRA=8;
@@ -580,8 +719,8 @@ const putSnap=async s=>{const all=[...snaps.filter(x=>x.id!==s.id),s].sort((x,y)
 const extra=async(text,n)=>{if(!n||snaps.some(s=>s.id.length>10&&same(s.text,text)))return;const d=new Date,p=v=>String(v).padStart(2,'0');await putSnap({id:iso(today())+'-'+p(d.getHours())+p(d.getMinutes())+p(d.getSeconds()),n,text})};
 const queue=fn=>chain=chain.then(fn).then(()=>{autoErr=false},()=>{autoErr=true}).then(drawGuard);
 const snapNow=()=>{clearTimeout(timer);timer=0;return queue(async()=>{snaps??=await loadSnaps();const text=pack(),id=iso(today());
- try{if(recs.length){const days=snaps.filter(s=>s.id.length===10),last=days[days.length-1];
-  if(!last||!same(last.text,text)){if(last?.id===id){const have=new Set(recs.map(r=>r.id));if(JSON.parse(last.text).sowings.some(r=>!have.has(r.id)))await extra(last.text,last.n)}
+ try{if(filled()){const days=snaps.filter(s=>s.id.length===10),last=days[days.length-1];
+  if(!last||!same(last.text,text)){if(last?.id===id){const have=new Set([...recs,...gm.items].map(r=>r.id)),o=JSON.parse(last.text);if([...o.sowings,...(o.map?.items||[])].some(r=>!have.has(r.id)))await extra(last.text,last.n||1)}
    await putSnap({id,n:recs.length,text})}}}finally{await toFolder(text)}})};
 const auto=()=>{if(!ready||db&&!(fresh&&frostIn))return;clearTimeout(timer);timer=setTimeout(snapNow,1200)};
 addEventListener('visibilitychange',()=>{if(document.hidden&&timer)snapNow()});
@@ -594,10 +733,10 @@ const toFolder=async(text,force)=>{if(!dir||!dirOk||clash&&!force)return;try{fil
   try{cur=await(await(await dir.getFileHandle(FN)).getFile()).text()}catch(e){if(e.name!=='NotFoundError')throw e}
   const last=await kv('last').catch(()=>lastText);
   if(cur.trim()&&cur!==last&&!same(cur,text)){let b=null;try{b=unpack(cur)}catch{}
-   const have=new Set(recs.map(r=>r.id));
-   if(!force&&(!b||b.recs.some(r=>!have.has(r.id)))){clash=cur;return}
+   const have=new Set([...recs,...gm.items].map(r=>r.id));
+   if(!force&&(!b||[...b.recs,...(b.map?.items||[])].some(r=>!have.has(r.id)))){clash=cur;return}
    if(b)await extra(cur,b.recs.length)}
-  if(!recs.length)return;
+  if(!filled())return;
   if(cur!==text){const w=await(await dir.getFileHandle(FN,{create:true})).createWritable();await w.write(text);await w.close()}
   lastText=text;await kv('last',text).catch(()=>{});clash=null;fileAt=new Date}catch(e){if(e.name==='NotAllowedError')dirOk=false;else fileErr=true}};
 const folderStart=async()=>{if(!canFolder())return;try{dir=await kv('dir')||null;dirOk=!!dir&&await dir.queryPermission({mode:'readwrite'})==='granted'}catch{dir=null}drawGuard();if(dirOk)snapNow()};
@@ -610,7 +749,7 @@ const EX='sowing-planner-exported',sum=s=>{let h=0;for(const c of s.replace(/"sa
 const exported=()=>{try{localStorage.setItem(EX,JSON.stringify({d:today(),h:sum(pack())}))}catch{}drawGuard()};
 const drawGuard=()=>{const g=$('guard');let m='',bad=false,b=[];const pick=[t('Wybierz folder','Choose a folder'),folderPick],copies=[t('Pokaż kopie','Show copies'),()=>$('bk').click()];
  if(!ready){g.hidden=true;return}
- if(!recs.length&&snaps?.length){m=t('Ogród jest pusty, ale są kopie automatyczne.','Your garden is empty, but there are automatic copies.');b=[copies]}
+ if(!filled()&&snaps?.length){m=t('Ogród jest pusty, ale są kopie automatyczne.','Your garden is empty, but there are automatic copies.');b=[copies]}
  else if(autoErr){bad=true;m=t('Nie udało się zrobić kopii automatycznej. Zapisz plik kopii.','The automatic copy failed. Save a backup file.');b=[copies]}
  if(!db&&!m){
   if(canFolder()&&dir){
@@ -618,8 +757,8 @@ const drawGuard=()=>{const g=$('guard');let m='',bad=false,b=[];const pick=[t('W
    else if(!dirOk){bad=true;m=t('Zapis do folderu jest wstrzymany, bo przeglądarka znów prosi o zgodę.','Saving to your folder is paused because the browser needs your permission again.');b=[[t('Wznów zapis','Resume saving'),folderResume]]}
    else if(fileErr){bad=true;m=t(`Nie udało się zapisać w folderze „${dir.name}”. Sprawdź, czy nadal istnieje.`,`Saving to the folder “${dir.name}” failed. Check that it still exists.`);b=[[t('Spróbuj ponownie','Try again'),snapNow],pick]}
    else{m=fileAt?t(`Kopia zapisuje się sama w folderze „${dir.name}”. Ostatnio o ${fileAt.toLocaleTimeString(lang==='en'?'en-GB':lang,{hour:'2-digit',minute:'2-digit'})}.`,`A backup saves itself in the folder “${dir.name}”. Last saved at ${fileAt.toLocaleTimeString(lang==='en'?'en-GB':lang,{hour:'2-digit',minute:'2-digit'})}.`):t(`Połączono z folderem „${dir.name}”. Kopia powstanie, gdy dodasz uprawy.`,`Connected to the folder “${dir.name}”. The backup starts once you add sowings.`);b=[[t('Zmień folder','Change folder'),folderPick]]}}
-  else if(canFolder()){m=recs.length?t('Wyczyszczenie danych przeglądarki usunie ogród i jego kopie. Wybierz folder, a kopia będzie się w nim zapisywać sama. Folder w Dysku Google lub OneDrive ochroni ją też przed awarią komputera.','Clearing your browser data would erase this garden and its copies. Choose a folder and a backup will save itself there. A Google Drive or OneDrive folder also protects it if the computer fails.'):t('Masz już folder z automatyczną kopią? Wybierz go, żeby odzyskać ogród.','Already have a folder with an automatic backup? Choose it to get your garden back.');b=[pick]}
-  else if(recs.length){let e=null;try{e=JSON.parse(localStorage.getItem(EX))}catch{}const ok=e&&e.h===sum(pack());bad=!e||!ok&&today()-e.d>=14;
+  else if(canFolder()){m=filled()?t('Wyczyszczenie danych przeglądarki usunie ogród i jego kopie. Wybierz folder, a kopia będzie się w nim zapisywać sama. Folder w Dysku Google lub OneDrive ochroni ją też przed awarią komputera.','Clearing your browser data would erase this garden and its copies. Choose a folder and a backup will save itself there. A Google Drive or OneDrive folder also protects it if the computer fails.'):t('Masz już folder z automatyczną kopią? Wybierz go, żeby odzyskać ogród.','Already have a folder with an automatic backup? Choose it to get your garden back.');b=[pick]}
+  else if(filled()){let e=null;try{e=JSON.parse(localStorage.getItem(EX))}catch{}const ok=e&&e.h===sum(pack());bad=!e||!ok&&today()-e.d>=14;
    m=ok?t(`Twoja kopia z ${lg(e.d)} jest aktualna.`,`Your backup from ${lg(e.d)} is up to date.`):(e?t(`Ostatnia kopia poza przeglądarką: ${lg(e.d)}.`,`Last backup outside this browser: ${lg(e.d)}.`):t('Nie masz jeszcze kopii poza tą przeglądarką.','You have no backup outside this browser yet.'))+t(' Wyczyszczenie jej danych usunie ogród, a tu nie da się zapisywać pliku automatycznie.',' Clearing its data would erase your garden, and a file cannot be saved automatically here.');if(!ok)b=[[t('Zapisz kopię','Save a backup'),()=>{$('bk').click();if(dl)$('b-save').click()}]]}}
  g.hidden=!m;g.replaceChildren();if(!m)return;const p=document.createElement('p');p.textContent=m;p.className=bad?'warn':'';g.append(p);for(const[x,f]of b){const k=document.createElement('button');k.textContent=x;k.onclick=f;g.append(k)}};
 const drawSnaps=async()=>{const s=$('b-auto-sum'),l=$('b-auto');l.innerHTML='';s.textContent=t('Wczytuję…','Loading…');
@@ -631,18 +770,18 @@ let inc=null;
 const bmsg=(m,bad)=>{$('b-msg').textContent=m;$('b-msg').className=bad?'warn':''};
 const look=s=>{inc=null;$('b-do').hidden=true;if(!s.trim())return bmsg('');
  try{const b=unpack(s);if(!b.recs.length&&!b.frost)throw t('Ta kopia jest pusta.','This backup is empty.');inc=b;const have=new Set(recs.map(r=>r.id)),same=b.recs.filter(r=>have.has(r.id)).length;
-  bmsg([t(`Uprawy w kopii: ${b.recs.length}.`,`Sowings in this backup: ${b.recs.length}.`),b.saved&&t(`Zapisano ${lg(b.saved)}.`,`Saved ${lg(b.saved)}.`),same&&t(`Już w ogrodzie: ${same}. Te uprawy przyjmą dane z kopii.`,`Already in your garden: ${same}. These will take the details from the backup.`),b.skipped&&t(`Pominięte, bo nieczytelne: ${b.skipped}.`,`Skipped because they could not be read: ${b.skipped}.`),t('Zastąpienie usuwa uprawy, których nie ma w kopii, i zmienia daty przymrozków.','Replacing removes sowings that are not in the backup and changes your frost dates.')].filter(Boolean).join(' '));
-  $('b-merge').hidden=!b.recs.length;$('b-do').hidden=false}catch(e){bmsg(typeof e==='string'?e:t('Nie udało się odczytać kopii.','The backup could not be read.'),true)}};
-$('bk').onclick=()=>{$('b-sum').textContent=t(`Kopia obejmuje wszystkie uprawy (${recs.length}) i daty przymrozków. Możesz ją otworzyć na innym urządzeniu lub w innej wersji planera.`,`A backup holds all your sowings (${recs.length}) and your frost dates. You can open it on another device or in another version of this planner.`);$('b-save').hidden=!dl;$('b-file').value=$('b-text').value='';look('');$('bd').showModal();drawSnaps()};
+  bmsg([t(`Uprawy w kopii: ${b.recs.length}.`,`Sowings in this backup: ${b.recs.length}.`),b.saved&&t(`Zapisano ${lg(b.saved)}.`,`Saved ${lg(b.saved)}.`),same&&t(`Już w ogrodzie: ${same}. Te uprawy przyjmą dane z kopii.`,`Already in your garden: ${same}. These will take the details from the backup.`),b.map?.items.length&&t(`Elementy mapy ogrodu: ${b.map.items.length}.`,`Items on the garden map: ${b.map.items.length}.`),b.skipped&&t(`Pominięte, bo nieczytelne: ${b.skipped}.`,`Skipped because they could not be read: ${b.skipped}.`),t('Zastąpienie usuwa uprawy, których nie ma w kopii, i zmienia daty przymrozków.','Replacing removes sowings that are not in the backup and changes your frost dates.')].filter(Boolean).join(' '));
+  $('b-merge').hidden=!b.recs.length&&!b.map?.items.length;$('b-do').hidden=false}catch(e){bmsg(typeof e==='string'?e:t('Nie udało się odczytać kopii.','The backup could not be read.'),true)}};
+$('bk').onclick=()=>{$('b-sum').textContent=t(`Kopia obejmuje wszystkie uprawy (${recs.length}), mapę ogrodu i daty przymrozków. Możesz ją otworzyć na innym urządzeniu lub w innej wersji planera.`,`A backup holds all your sowings (${recs.length}), your garden map and your frost dates. You can open it on another device or in another version of this planner.`);$('b-save').hidden=!dl;$('b-file').value=$('b-text').value='';look('');$('bd').showModal();drawSnaps()};
 $('b-x').onclick=()=>$('bd').close();
 $('b-save').onclick=async()=>{try{await dl.save({filename:`${t('planer-siewow','sowing-planner')}-${iso(today())}.json`,data:new Blob([pack()],{type:'application/json'})});exported()}catch{bmsg(t('Plik nie został zapisany. Możesz skopiować kopię jako tekst.','The file was not saved. You can copy the backup as text instead.'),true)}};
 $('b-copy').onclick=async()=>{const s=pack();try{await navigator.clipboard.writeText(s);exported();bmsg(t('Skopiowano. Wklej tekst w bezpieczne miejsce, na przykład do notatek.','Copied. Paste the text somewhere safe, such as your notes.'))}catch{$('b-text').value=s;$('b-text').select();bmsg(t('Skopiuj zaznaczony tekst ręcznie.','Copy the selected text yourself.'))}};
 $('b-text').oninput=e=>{$('b-file').value='';look(e.target.value)};
 $('b-file').onchange=async e=>{const f=e.target.files[0];$('b-text').value='';if(!f)return look('');if(f.size>5e6){look('');return bmsg(t('Ten plik jest za duży na kopię z planera.','This file is too large to be a planner backup.'),true)}try{look(await f.text())}catch{look('');bmsg(t('Nie udało się odczytać pliku.','The file could not be read.'),true)}};
-const bring=async all=>{if(!inc||!ready)return;const b=inc,was=recs,wasF=F,ids=new Set(b.recs.map(r=>r.id)),f=b.frost&&(all||!F.set)?b.frost:null;
- $('b-merge').disabled=$('b-repl').disabled=true;await queue(async()=>{snaps??=await loadSnaps();await extra(pack(),recs.length)});const ok=await apply(all?b.recs:[...recs.filter(r=>!ids.has(r.id)),...b.recs],f);$('b-merge').disabled=$('b-repl').disabled=false;
+const bring=async all=>{if(!inc||!ready)return;const b=inc,was=recs,wasF=F,wasM=gm,mp=all?b.map:joinMap(b.map),ids=new Set(b.recs.map(r=>r.id)),f=b.frost&&(all||!F.set)?b.frost:null;
+ $('b-merge').disabled=$('b-repl').disabled=true;await queue(async()=>{snaps??=await loadSnaps();await extra(pack(),recs.length||gm.items.length)});const ok=await apply(all?b.recs:[...recs.filter(r=>!ids.has(r.id)),...b.recs],f,mp);$('b-merge').disabled=$('b-repl').disabled=false;
  if(!ok)return bmsg(t('Import nie został dokończony. Sprawdź połączenie i spróbuj ponownie; powtórzenie nie utworzy duplikatów.','The import did not finish. Check your connection and try again; repeating it will not create duplicates.'),true);
- clash=null;$('bd').close();toast(t(`Zaimportowano uprawy: ${b.recs.length}`,`Sowings imported: ${b.recs.length}`),async()=>{if(!await apply(was,f?wasF:null))fail()})};
+ clash=null;$('bd').close();toast(t(`Zaimportowano uprawy: ${b.recs.length}`,`Sowings imported: ${b.recs.length}`),async()=>{if(!await apply(was,f?wasF:null,mp?wasM:null))fail()})};
 $('b-merge').onclick=()=>bring(false);$('b-repl').onclick=()=>bring(true);
 /* language */
 const texts=[];{const w=document.createTreeWalker(document.body,4);while(w.nextNode()){const n=w.currentNode,k=n.data.trim();if(STATIC[k])texts.push([v=>n.data=v,k])}
